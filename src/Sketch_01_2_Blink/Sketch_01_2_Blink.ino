@@ -4,6 +4,7 @@
 * Auther      : www.freenove.com
 * Modification: 2021/10/13
 **********************************************************************/
+#include "led_control.h"
 
 // the setup function runs once when you press reset or power the board
 void setup() {
@@ -13,8 +14,5 @@ void setup() {
 
 // the loop function runs over and over again forever
 void loop() {
-  digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
-  delay(1000);                       // wait for a second
-  digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
-  delay(1000);                       // wait for a second
+  led_blink(LED_BUILTIN, 500);
 }

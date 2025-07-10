@@ -1,4 +1,4 @@
-// Makes the pico 2w appear as a connectable wifi network
+// Makes the pico 2 w appear as a connectable wifi network
 // website shows temperature and controls led
 
 #include <WiFi.h>
@@ -14,7 +14,6 @@ IPAddress local_IP(192, 168, 4, 1);
 IPAddress gateway(192, 168, 4, 1);
 IPAddress subnet(255, 255, 255, 0);
 IPAddress IP;
-
 
 // WiFi server on port 80
 WiFiServer server(80);

@@ -28,11 +28,15 @@ void setup() {
   adc_init();
   adc_set_temp_sensor_enabled(true);
 
-  WiFi.begin(ssid, password);
   while (WiFi.status() != WL_CONNECTED) {
-    delay(1000);
-    Serial.println("Warte auf WLAN...");
+    WiFi.begin(ssid, password);
+    for (int i = 0; i < 10; i++) { // Try for 10 seconds
+      if (WiFi.status() == WL_CONNECTED) break;
+      Serial.println("Warte auf WLAN...");
+      delay(1000);
+    }
   }
+
 
   Serial.println("Verbunden!");
   ThingSpeak.begin(client);

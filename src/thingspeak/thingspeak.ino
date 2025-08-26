@@ -1,11 +1,14 @@
 // Sends data to tristan thingspeak page (https://thingspeak.mathworks.com/channels/3007157)
-// TODO: Use MQTT protocol instead of http
+// TODO: (Maybe) use MQTT protocol instead of http
+// Use readInternalTemperature, readThermometer or readDHTTemperature  
 
 #include <WiFi.h>
 #include "ThingSpeak.h"
 #include "pico/stdlib.h"
 #include "hardware/adc.h"
 #include "secrets.h"
+#include "thermometer.h"
+#include "dht.h"
 
 WiFiClient client;
 
@@ -15,7 +18,7 @@ void blink_led() {
   digitalWrite(LED_BUILTIN, LOW);
 }
 
-float readTemperature() {
+float readInternalTemperature() {
   adc_select_input(4);
   uint16_t raw = adc_read();
   float voltage = raw * 3.3f / (1 << 12);
@@ -37,15 +40,18 @@ void setup() {
     }
   }
 
-
   Serial.println("Verbunden!");
   ThingSpeak.begin(client);
 }
 
 void loop() {
-  float temp = readTemperature();
-  float hum = random(400, 600) / 10.0;   // z. B. 40.0 - 60.0
-
+  initDHT(); // needed for correct PIN init
+  float temp = readDHTTemperature();
+  float hum = readDHTHumidity();
+  Serial.print("Temperature: ");
+  Serial.print(temp);
+  Serial.print(" | Humidity: ");
+  Serial.println(hum);
   
   ThingSpeak.setField(1, temp);
   ThingSpeak.setField(2, hum);

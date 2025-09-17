@@ -3,7 +3,7 @@
 
 
 void setup() {
-  lcd::init();
+  lcd::init(6, 7);
   lcd::setBacklight(true);
 }
 

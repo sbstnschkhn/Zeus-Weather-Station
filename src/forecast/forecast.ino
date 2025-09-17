@@ -1,0 +1,48 @@
+// Example: HTTP GET request using Arduino HTTPClient
+#include <WiFi.h>
+#include <HTTPClient.h>
+#include "forecast.hpp"
+#include "lcd.hpp"
+
+void setup() {
+  Serial.begin(9600);
+
+  lcd::init();
+  lcd::clear();
+  lcd::setBacklight(true);
+
+  lcd::displayString("Connecting to\nWifi...");
+  while (WiFi.status() != WL_CONNECTED) {
+    WiFi.begin("Pixel_9151", "nice1000");
+    for (int i = 0; i < 10; i++) { // Try for 10 seconds
+      if (WiFi.status() == WL_CONNECTED) {
+        Serial.println("Connected to Wifi!");
+        lcd::displayString("Connected to\nWifi!");
+        delay(3000);
+        break;
+      };
+      Serial.println("Trying to connect to Wifi");
+      delay(500);
+    }
+  }
+
+  if (WiFi.status() != WL_CONNECTED) {
+    Serial.println("Failed to connect to Wifi");
+  }
+}
+
+Forecast forecast;
+
+void loop() {
+  writeForecast(forecast);
+
+  lcd::displayString("  The Forecast  ");
+  delay(3000);
+
+  for (unsigned i = 0; i < 5; i++) {
+    lcd::clear();
+    forecast.serialPrint();
+    lcd::displayForecastEntry(forecast.days[i]);
+    delay(5000);
+  }
+}

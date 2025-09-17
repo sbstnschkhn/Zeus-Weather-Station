@@ -10,12 +10,12 @@ namespace lcd {
   LiquidCrystal_I2C lcd(0x27, 16, 2);
   bool backlight = false;
 
-  void init() {
-    Wire.setSDA(4);   // Pico W default SDA
-    Wire.setSCL(5);   // Pico W default SCL
+  void init(uint8_t sdaPin, uint8_t sclPin) {
+    Wire.setSDA(sdaPin);   // Pico W default SDA
+    Wire.setSCL(sclPin);   // Pico W default SCL
     Wire.begin();
-    lcd.noBacklight();
     lcd.init();        // initialize LCD
+    lcd.noBacklight();
   }
 
   template<class... ArgTypes>

@@ -2,6 +2,7 @@
 // TODO: (Maybe) use MQTT protocol instead of http
 // Use readInternalTemperature, readThermometer or readDHTTemperature  
 
+#include <functional>
 #include <WiFi.h>
 #include "ThingSpeak.h"
 #include "pico/stdlib.h"
@@ -9,6 +10,7 @@
 #include "secrets.h"
 #include "thermometer.h"
 #include "dht.h"
+#include "lcd.hpp"
 
 WiFiClient client;
 
@@ -28,6 +30,7 @@ float readInternalTemperature() {
 
 void setup() {
   Serial.begin(115200);
+  lcd::init(4, 5); // LCD is connected to GP4 (SDA), GP5 (SCL)
   adc_init();
   adc_set_temp_sensor_enabled(true);
 
@@ -47,6 +50,8 @@ void setup() {
   ThingSpeak.begin(client);
 }
 
+Forecast forecast;
+
 void loop() {
   float temp = readDHTTemperature();
   float hum = readDHTHumidity();
@@ -55,6 +60,8 @@ void loop() {
   Serial.print(" | Humidity: ");
   Serial.print(hum);
   Serial.println(" %");
+
+  lcd::displayTemperatureHumidity(temp, hum);
 
   ThingSpeak.setField(1, temp);
   ThingSpeak.setField(2, hum);
@@ -69,5 +76,11 @@ void loop() {
     Serial.println(result);
   }
 
-  delay(20000);  // sending every 20s
+  delay(1000);
+
+  writeForecast(forecast);
+  for (const auto& entry : forecast.entries) {
+    lcd::displayForecastEntry(entry);
+    delay(1500);
+  }
 }

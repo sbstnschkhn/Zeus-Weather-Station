@@ -3,7 +3,7 @@
 // DHT wrapper API for this project
 // Configure the pin and sensor type here or via build flags.
 #ifndef DHT_PIN
-#define DHT_PIN 2
+#define DHT_PIN 16
 #endif
 
 #ifndef DHT_TYPE

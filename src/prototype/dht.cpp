@@ -1,4 +1,4 @@
-2#include <Arduino.h>
+#include <Arduino.h>
 #include <DHT.h>
 #include "dht.h"
 

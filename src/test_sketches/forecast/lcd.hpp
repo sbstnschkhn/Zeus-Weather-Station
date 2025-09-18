@@ -58,7 +58,15 @@ namespace lcd {
     lcd.print(buf);
   }
 
-  void displayForecastEntry(const ForecastEntry& forecast) {
+  void displayForecastDayWeather(const ForecastEntry& forecast) {
+    clear();
+    lcd.setCursor(3, 0);
+    lcd.print(forecast.date);
+    lcd.setCursor(0, 1);
+    lcd.print(wmoCodeLookup(forecast.weatherCode));
+  }
+
+  void displayForecastDayLoHi(const ForecastEntry& forecast) {
     clear();
     lcd.setCursor(3, 0);
     lcd.print(forecast.date);
@@ -70,6 +78,19 @@ namespace lcd {
     lcd.print(buf);
     lcd.print(celsiusChars);
   }
+
+  void displayForecastDaySuntime(const ForecastEntry& forecast) {
+    clear();
+    lcd.setCursor(2, 0);
+    lcd.print("Rise");
+    lcd.setCursor(10, 0);
+    lcd.print("Down");
+    lcd.setCursor(3, 1);
+    lcd.print(forecast.sunrise);
+    lcd.setCursor(11, 1);
+    lcd.print(forecast.sundown);
+  }
+
 
   void displayString(String str) {
     clear();

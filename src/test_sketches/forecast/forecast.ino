@@ -31,7 +31,7 @@ void setup() {
   }
 }
 
-Forecast forecast;
+DailyForecast forecast;
 
 void loop() {
   writeForecast(forecast);
@@ -42,7 +42,11 @@ void loop() {
   for (unsigned i = 0; i < 5; i++) {
     lcd::clear();
     forecast.serialPrint();
-    lcd::displayForecastEntry(forecast.days[i]);
-    delay(5000);
+    lcd::displayForecastDayWeather(forecast.entries[i]);
+    delay(2000);
+    lcd::displayForecastDayLoHi(forecast.entries[i]);
+    delay(2000);
+    lcd::displayForecastDaySuntime(forecast.entries[i]);
+    delay(2000);
   }
 }

@@ -32,7 +32,7 @@ struct ForecastEntry {
   }
 };
 
-struct Forecast {
+struct DailyForecast {
   ForecastEntry entries[5];
 
   void serialPrint() const {
@@ -42,7 +42,7 @@ struct Forecast {
   }
 };
 
-void writeForecast(Forecast& forecast) {
+void writeForecast(DailyForecast& forecast) {
   String jsonString = makeRequest(weatherUrl);
   JSONVar json = JSON.parse(jsonString);
 

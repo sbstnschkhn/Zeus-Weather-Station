@@ -28,31 +28,9 @@ float readInternalTemperature() {
   return temperature;
 }
 
-void setup() {
-  Serial.begin(115200);
-  lcd::init(4, 5); // LCD is connected to GP4 (SDA), GP5 (SCL)
-  adc_init();
-  adc_set_temp_sensor_enabled(true);
+std::function<void (void)> activeMode;
 
-  initDHT();               // initialize DHT once
-  delay(1500);             // allow sensor to stabilize
-
-  while (WiFi.status() != WL_CONNECTED) {
-    WiFi.begin(ssid, password);
-    for (int i = 0; i < 10; i++) { // Try for 10 seconds
-      if (WiFi.status() == WL_CONNECTED) break;
-      Serial.println("Warte auf WLAN...");
-      delay(1000);
-    }
-  }
-
-  Serial.println("Verbunden!");
-  ThingSpeak.begin(client);
-}
-
-Forecast forecast;
-
-void loop() {
+void tempHumMode() {
   float temp = readDHTTemperature();
   float hum = readDHTHumidity();
   Serial.print("Temperature: ");
@@ -78,9 +56,45 @@ void loop() {
 
   delay(1000);
 
+  // TODO: Switch state with IR
+}
+
+Forecast forecast;
+
+void forecastMode() {
   writeForecast(forecast);
   for (const auto& entry : forecast.entries) {
     lcd::displayForecastEntry(entry);
     delay(1500);
   }
+  // TODO: Switch state with IR
+}
+
+void setup() {
+  Serial.begin(115200);
+  lcd::init(4, 5); // LCD is connected to GP4 (SDA), GP5 (SCL)
+  adc_init();
+  adc_set_temp_sensor_enabled(true);
+
+  initDHT();               // initialize DHT once
+  delay(1500);             // allow sensor to stabilize
+
+  while (WiFi.status() != WL_CONNECTED) {
+    WiFi.begin(ssid, password);
+    for (int i = 0; i < 10; i++) { // Try for 10 seconds
+      if (WiFi.status() == WL_CONNECTED) break;
+      Serial.println("Warte auf WLAN...");
+      delay(1000);
+    }
+  }
+
+  Serial.println("Verbunden!");
+  ThingSpeak.begin(client);
+
+  activeMode = tempHumMode;
+}
+
+
+void loop() {
+  activeMode();
 }

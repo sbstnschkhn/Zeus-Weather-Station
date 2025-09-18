@@ -33,11 +33,11 @@ struct ForecastEntry {
 };
 
 struct Forecast {
-  ForecastEntry days[5];
+  ForecastEntry entries[5];
 
   void serialPrint() const {
-    for (const auto& day : days) {
-      day.serialPrint();
+    for (const auto& entry : entries) {
+      entry.serialPrint();
     }
   }
 };
@@ -52,9 +52,9 @@ void writeForecast(Forecast& forecast) {
   JSONVar tempMin = daily["temperature_2m_min"];
 
   for (int i = 0; i < times.length(); i++) {
-    forecast.days[i].date = (const char*)times[i];
-    forecast.days[i].tempMax = (double)tempMax[i];
-    forecast.days[i].tempMin = (double)tempMin[i];
+    forecast.entries[i].date = (const char*)times[i];
+    forecast.entries[i].tempMax = (double)tempMax[i];
+    forecast.entries[i].tempMin = (double)tempMin[i];
   }
 }
 

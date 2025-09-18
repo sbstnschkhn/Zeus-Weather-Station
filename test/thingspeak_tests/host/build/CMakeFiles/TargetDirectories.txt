@@ -1,0 +1,3 @@
+/home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles/thingspeak_tests.dir
+/home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles/edit_cache.dir
+/home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles/rebuild_cache.dir

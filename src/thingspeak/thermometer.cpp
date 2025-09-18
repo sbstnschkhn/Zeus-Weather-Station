@@ -13,6 +13,9 @@ float readThermometer() {
     double Rt = 10 * voltage / (3.3 - voltage);                     //calculate resistance value of thermistor
     double tempK = 1 / (1 / (273.15 + 25) + log(Rt / 10) / 3950.0); //calculate temperature (Kelvin)
     double tempC = tempK - 273.15;                                  //calculate temperature (Celsius)
-    Serial.println("Voltage: " + String(voltage) + "V,\t\t" + "Kelvins: " + String(tempK) + "K,\t" + "Temperature: " + String(tempC) + "C");
+    // Print details without relying on Arduino String to ease host-side tests
+    Serial.print("Voltage: "); Serial.print(voltage); Serial.print("V,\t\t");
+    Serial.print("Kelvins: "); Serial.print(tempK); Serial.print("K,\t");
+    Serial.print("Temperature: "); Serial.print(tempC); Serial.println("C");
     return tempC;
 }

@@ -18,4 +18,3 @@ void loop() {
     Serial.println(" %");
     delay(2000); // 2 Sekunden Pause
 }
-

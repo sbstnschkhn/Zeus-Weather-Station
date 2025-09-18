@@ -31,6 +31,9 @@ void setup() {
   adc_init();
   adc_set_temp_sensor_enabled(true);
 
+  initDHT();               // initialize DHT once
+  delay(1500);             // allow sensor to stabilize
+
   while (WiFi.status() != WL_CONNECTED) {
     WiFi.begin(ssid, password);
     for (int i = 0; i < 10; i++) { // Try for 10 seconds
@@ -45,14 +48,14 @@ void setup() {
 }
 
 void loop() {
-  initDHT(); // needed for correct PIN init
   float temp = readDHTTemperature();
   float hum = readDHTHumidity();
   Serial.print("Temperature: ");
   Serial.print(temp);
   Serial.print(" | Humidity: ");
-  Serial.println(hum);
-  
+  Serial.print(hum);
+  Serial.println(" %");
+
   ThingSpeak.setField(1, temp);
   ThingSpeak.setField(2, hum);
 

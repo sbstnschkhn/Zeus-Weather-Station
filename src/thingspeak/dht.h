@@ -1,20 +1,20 @@
 #pragma once
-#include "dht.h"
-float readDHTTemperature();
-float readDHTHumidity();
+
+// DHT wrapper API for this project
+// Configure the pin and sensor type here or via build flags.
+#ifndef DHT_PIN
+#define DHT_PIN 2
+#endif
+
+#ifndef DHT_TYPE
+#define DHT_TYPE DHT11
+#endif
+
+// Initialize the sensor (call once in setup)
 void initDHT();
-#include <DHT.h>
 
-DHT dht(2, DHT11); // Initialize DHT sensor on pin 2
+// Read temperature in Celsius. May return NAN on failure.
+float readDHTTemperature();
 
-void initDHT() {
-    dht.begin();
-}
-
-float readDHTTemperature() {
-    return dht.readTemperature();
-}
-
-float readDHTHumidity() {
-    return dht.readHumidity();
-}
+// Read relative humidity in percent. May return NAN on failure.
+float readDHTHumidity();

@@ -18,4 +18,3 @@ float readDHTTemperature() {
 float readDHTHumidity() {
     return dht.readHumidity();
 }
-

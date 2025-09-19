@@ -5,14 +5,11 @@
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 #include <cstdio>
-#include "forecast.hpp"
 
 namespace lcd {
   LiquidCrystal_I2C lcd(0x27, 16, 2);
   // Temp buffer to write formatted strings to
   static char buf[32];
-  // degrees celsius string
-  static const char celsiusChars[2] = { 223, 'C' }; // code 223 roughly looks like the degree symbol, for some reason
 
   void init() {
     Wire.setSDA(4);   // Pico W default SDA
@@ -44,6 +41,7 @@ namespace lcd {
   }
 
   void displayTemperatureHumidity(float temperature_celsius, float humidity) {
+    static const char celsiusChars[2] = { 223, 'C' }; // code 223 roughly looks like the degree symbol, for some reason
     clear();
     lcd.setCursor(3, 0);
     lcd.print(celsiusChars);
@@ -57,53 +55,6 @@ namespace lcd {
     std::snprintf(buf, 32, "%04.1f", humidity);
     lcd.print(buf);
   }
-
-  void displayForecastDayWeather(const ForecastDay& forecast) {
-    clear();
-    lcd.setCursor(3, 0);
-    lcd.print(forecast.date);
-    lcd.setCursor(0, 1);
-    lcd.print(wmoCodeLookup(forecast.weatherCode));
-  }
-
-  void displayForecastDayLoHi(const ForecastDay& forecast) {
-    clear();
-    lcd.setCursor(3, 0);
-    lcd.print(forecast.date);
-    lcd.setCursor(0, 1);
-    std::snprintf(buf, 32, "% 05.1f", forecast.tempMax);
-    lcd.print(buf);
-    lcd.print(" - ");
-    std::snprintf(buf, 32, "% 05.1f", forecast.tempMin);
-    lcd.print(buf);
-    lcd.print(celsiusChars);
-  }
-
-  void displayForecastDaySuntime(const ForecastDay& day) {
-    clear();
-    lcd.setCursor(2, 0);
-    lcd.print("Rise");
-    lcd.setCursor(10, 0);
-    lcd.print("Down");
-    lcd.setCursor(2, 1);
-    lcd.print(day.sunrise);
-    lcd.setCursor(10, 1);
-    lcd.print(day.sundown);
-  }
-
-  void displayForecastHour(const ForecastHour& hour) {
-    clear();
-    lcd.setCursor(0, 0);
-    std::snprintf(buf, 32, "%02u:00", hour.hour);
-    lcd.print(buf);
-    lcd.setCursor(7, 0);
-    lcd.print(wmoCodeLookup(hour.weatherCode));
-    lcd.setCursor(3, 1);
-    std::snprintf(buf, 32, "% 5.1f", hour.temperatureCelsius);
-    lcd.print(buf);
-    lcd.print(celsiusChars);
-  }
-
 
   void displayString(String str) {
     clear();

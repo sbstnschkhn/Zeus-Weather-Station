@@ -22,7 +22,7 @@ String makeRequest(String url) {
   http.end();
 }
 
-struct ForecastEntry {
+struct ForecastDay {
   String date;
   float tempMin;
   float tempMax;
@@ -33,7 +33,7 @@ struct ForecastEntry {
 };
 
 struct DailyForecast {
-  ForecastEntry entries[5];
+  ForecastDay entries[5];
 
   void serialPrint() const {
     for (const auto& entry : entries) {

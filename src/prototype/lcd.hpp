@@ -58,7 +58,7 @@ namespace lcd {
     lcd.print(buf);
   }
 
-  void displayForecastEntry(const ForecastEntry& forecast) {
+  void displayForecastEntry(const ForecastHour& forecast) {
     clear();
     lcd.setCursor(3, 0);
     lcd.print(forecast.date);

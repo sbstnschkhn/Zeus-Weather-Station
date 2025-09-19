@@ -31,22 +31,33 @@ void setup() {
   }
 }
 
-DailyForecast forecast;
+DailyForecast dailyForecast;
+HourlyForecast hourlyForecast;
 
 void loop() {
-  writeForecast(forecast);
+  dailyForecast.update();
+  dailyForecast.serialPrint();
 
-  lcd::displayString("  The Forecast  ");
+  lcd::displayString("  DailyForecast  ");
   delay(3000);
 
   for (unsigned i = 0; i < 5; i++) {
     lcd::clear();
-    forecast.serialPrint();
-    lcd::displayForecastDayWeather(forecast.entries[i]);
+    lcd::displayForecastDayWeather(dailyForecast.day[i]);
     delay(2000);
-    lcd::displayForecastDayLoHi(forecast.entries[i]);
+    lcd::displayForecastDayLoHi(dailyForecast.day[i]);
     delay(2000);
-    lcd::displayForecastDaySuntime(forecast.entries[i]);
+    lcd::displayForecastDaySuntime(dailyForecast.day[i]);
     delay(2000);
   }
+
+  lcd::displayString("  HourlyForecast  ");
+  hourlyForecast.update();
+  hourlyForecast.serialPrint();
+  delay(3000);
+  for (unsigned i = hourlyForecast.startHour; i < 24; i++) {
+    lcd::displayForecastHour(hourlyForecast.hours[i]);
+    delay(3000);
+  }
+
 }

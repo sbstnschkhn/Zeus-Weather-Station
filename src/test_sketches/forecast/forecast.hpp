@@ -1,15 +1,34 @@
 #ifndef FORECAST_HPP_INCLUDED
 #define FORECAST_HPP_INCLUDED
 
-
 // Example: HTTP GET request using Arduino HTTPClient
 #include <WiFi.h>
 #include <HTTPClient.h>
 #include <Arduino_JSON.h>
 
-const String weatherUrl = "http://api.open-meteo.com/v1/forecast?latitude=51.3396&longitude=12.3713&daily=temperature_2m_max,temperature_2m_min&models=icon_seamless&timezone=Europe%2FBerlin&forecast_days=5";
+// Small helpers to safely extract values from JSONVar without unsafe casts
+static inline String jsonGetString(const JSONVar &v, const String &fallback = "") {
+  String t = JSON.typeof(v);
+  if (t == String("string")) return String((const char*)v);
+  if (t == String("number")) return String((double)v);
+  return fallback;
+}
 
-String makeRequest(String url) {
+static inline int jsonGetInt(const JSONVar &v, int fallback = 0) {
+  String t = JSON.typeof(v);
+  if (t == String("number")) return (int)(double)v; // JSON numbers are doubles internally
+  if (t == String("string")) return String((const char*)v).toInt();
+  return fallback;
+}
+
+static inline float jsonGetFloat(const JSONVar &v, float fallback = 0.0f) {
+  String t = JSON.typeof(v);
+  if (t == String("number")) return (float)(double)v;
+  if (t == String("string")) return String((const char*)v).toFloat();
+  return fallback;
+}
+
+String makeGETRequest(String url) {
   HTTPClient http;
   http.begin(url);
   int httpCode = http.GET();
@@ -20,6 +39,17 @@ String makeRequest(String url) {
     return "HTTP Request failed: " + httpCode;
   }
   http.end();
+}
+
+void getTime(unsigned &hour, unsigned &minute) {
+  const String url = "https://script.google.com/macros/s/AKfycbyd5AcbAnWi2Yn0xhFRbyzS4qMq1VucMVgVvhul5XqS9HkAyJY/exec?tz=Europe/Berlin";
+  String jsonString = makeGETRequest(url);
+  JSONVar json = JSON.parse(jsonString);
+  if (JSON.typeof(json) != String("object")) {
+    return; // leave existing values unchanged on parse failure
+  }
+  hour = (unsigned)jsonGetInt(json["hours"], hour);
+  minute = (unsigned)jsonGetInt(json["minutes"], minute);
 }
 
 const char* wmoCodeLookup(uint8_t code) {
@@ -56,7 +86,7 @@ const char* wmoCodeLookup(uint8_t code) {
   }
 }
 
-struct ForecastEntry {
+struct ForecastDay {
   String date;
   String sunrise, sundown;
   float tempMin;
@@ -64,41 +94,89 @@ struct ForecastEntry {
   int weatherCode;
 
   void serialPrint() const {
-    Serial.printf("%s | min: %fC, max %fC\n", date.c_str(), tempMin, tempMax);
+  Serial.printf("%s | min: %fC, max %fC, rise: %s, set: %s, code: %d\n",
+          date.c_str(), tempMin, tempMax, sunrise.c_str(), sundown.c_str(), weatherCode);
   }
 };
 
 struct DailyForecast {
-  ForecastEntry entries[5];
+  ForecastDay day[5];
 
   void serialPrint() const {
-    for (const auto& entry : entries) {
-      entry.serialPrint();
+    for (const auto& day : day) {
+      day.serialPrint();
+    }
+  }
+
+  void update() {
+    static const String dailyForecastUrl =
+      "http://api.open-meteo.com/v1/forecast?latitude=51.3396&longitude=12.3713&daily=temperature_2m_max,temperature_2m_min,weather_code,sunrise,sunset&models=icon_seamless&timezone=Europe%2FBerlin&forecast_days=5";
+    String jsonString = makeGETRequest(dailyForecastUrl);
+    JSONVar json = JSON.parse(jsonString);
+
+    JSONVar daily = json["daily"];
+    JSONVar times = daily["time"];
+    JSONVar tempMax = daily["temperature_2m_max"];
+    JSONVar tempMin = daily["temperature_2m_min"];
+    JSONVar weatherCode = daily["weather_code"];
+    JSONVar sunrise = daily["sunrise"];
+    JSONVar sunset = daily["sunset"];
+
+    int n = times.length();
+    if (n > 5) n = 5;
+    for (int i = 0; i < n; i++) {
+      String dateStr = jsonGetString(times[i]);
+      // Keep as-is; if you want to drop the year: if (dateStr.length() > 5) dateStr = dateStr.substring(5);
+      day[i].date = dateStr;
+      day[i].tempMax = jsonGetFloat(tempMax[i]);
+      day[i].tempMin = jsonGetFloat(tempMin[i]);
+      day[i].weatherCode = jsonGetInt(weatherCode[i]);
+      day[i].sunrise = jsonGetString(sunrise[i]).substring(11);
+      day[i].sundown = jsonGetString(sunset[i]).substring(11);
     }
   }
 };
 
-void writeForecast(DailyForecast& forecast) {
-  String jsonString = makeRequest(weatherUrl);
-  JSONVar json = JSON.parse(jsonString);
+struct ForecastHour {
+  unsigned hour;
+  int weatherCode;
+  float temperatureCelsius;
 
-  JSONVar daily = json["daily"];
-  JSONVar times = daily["time"];
-  JSONVar tempMax = daily["temperature_2m_max"];
-  JSONVar tempMin = daily["temperature_2m_min"];
-  JSONVar weatherCode = daily["weather_code"];
-  JSONVar sunrise = daily["sunrise"];
-  JSONVar sunset = daily["sunset"];
-
-  for (int i = 0; i < times.length(); i++) {
-    forecast.entries[i].date = ((const char*)times[i]) + 5;
-    forecast.entries[i].tempMax = (double)tempMax[i];
-    forecast.entries[i].tempMin = (double)tempMin[i];
-    forecast.entries[i].weatherCode = (int)weatherCode[i];
-    // TODO: Bug!!!!
-    forecast.entries[i].sunrise = ((const char*)sunrise[i]);
-    forecast.entries[i].sundown = ((const char*)sunset[i]);
+  void serialPrint() const {
+    Serial.printf("%2u | temp: %f | %s", hour, temperatureCelsius, wmoCodeLookup(weatherCode));
   }
-}
+};
+
+struct HourlyForecast {
+  ForecastHour hours[24];
+  unsigned startHour;
+
+  void update() {
+    static const String hourlyForecastUrl = "http://api.open-meteo.com/v1/forecast?latitude=51.3396&longitude=12.3713&hourly=temperature_2m,weather_code&models=icon_seamless&timezone=Europe%2FBerlin&forecast_days=1";
+    String jsonString = makeGETRequest(hourlyForecastUrl);
+    JSONVar json = JSON.parse(jsonString);
+    JSONVar hourly = json["hourly"];
+    JSONVar temperature = hourly["temperature_2m"];
+    JSONVar weatherCode = hourly["weather_code"];
+
+    unsigned currentHour, currentMinute;
+    getTime(currentHour, currentMinute);
+
+    startHour = currentHour;
+
+    for (unsigned i = startHour; i < 24; i++) {
+      hours[i].temperatureCelsius = jsonGetFloat(temperature[i]);
+      hours[i].weatherCode = jsonGetInt(weatherCode[i]);
+      hours[i].hour = i;
+    }
+  }
+
+  void serialPrint() const {
+    for (int i = startHour; i < 24; i++) {
+      hours[i].serialPrint();
+      Serial.println();
+    }
+  }
+};
 
 #endif

@@ -58,7 +58,7 @@ namespace lcd {
     lcd.print(buf);
   }
 
-  void displayForecastDayWeather(const ForecastEntry& forecast) {
+  void displayForecastDayWeather(const ForecastDay& forecast) {
     clear();
     lcd.setCursor(3, 0);
     lcd.print(forecast.date);
@@ -66,7 +66,7 @@ namespace lcd {
     lcd.print(wmoCodeLookup(forecast.weatherCode));
   }
 
-  void displayForecastDayLoHi(const ForecastEntry& forecast) {
+  void displayForecastDayLoHi(const ForecastDay& forecast) {
     clear();
     lcd.setCursor(3, 0);
     lcd.print(forecast.date);
@@ -79,16 +79,29 @@ namespace lcd {
     lcd.print(celsiusChars);
   }
 
-  void displayForecastDaySuntime(const ForecastEntry& forecast) {
+  void displayForecastDaySuntime(const ForecastDay& day) {
     clear();
     lcd.setCursor(2, 0);
     lcd.print("Rise");
     lcd.setCursor(10, 0);
     lcd.print("Down");
+    lcd.setCursor(2, 1);
+    lcd.print(day.sunrise);
+    lcd.setCursor(10, 1);
+    lcd.print(day.sundown);
+  }
+
+  void displayForecastHour(const ForecastHour& hour) {
+    clear();
+    lcd.setCursor(0, 0);
+    std::snprintf(buf, 32, "%02u:00", hour.hour);
+    lcd.print(buf);
+    lcd.setCursor(7, 0);
+    lcd.print(wmoCodeLookup(hour.weatherCode));
     lcd.setCursor(3, 1);
-    lcd.print(forecast.sunrise);
-    lcd.setCursor(11, 1);
-    lcd.print(forecast.sundown);
+    std::snprintf(buf, 32, "% 5.1f", hour.temperatureCelsius);
+    lcd.print(buf);
+    lcd.print(celsiusChars);
   }
 
 

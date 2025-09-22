@@ -70,7 +70,7 @@ namespace lcd {
     }
   }
 
-  void printStringCentered(String str, uint8_t row) {
+  void displayStringCentered(String str, uint8_t row) {
     int space = 16 - str.length();
     if (space <= 0) {
       lcd.setCursor(0, row);

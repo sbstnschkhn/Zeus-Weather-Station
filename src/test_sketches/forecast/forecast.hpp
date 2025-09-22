@@ -121,7 +121,7 @@ struct ForecastDay {
     lcd::setCursor(3, 0);
     lcd::print(date);
     lcd::setCursor(0, 1);
-    lcd::printStringCentered(String(detail::wmoCodeLookup(weatherCode)), 1);
+    lcd::displayStringCentered(String(detail::wmoCodeLookup(weatherCode)), 1);
   }
 
   void displayLoHi() {
@@ -209,7 +209,7 @@ struct ForecastHour {
     lcd::print(buf);
     lcd::print(celsiusChars);
     lcd::setCursor(0, 1);
-    lcd::printStringCentered(String(detail::wmoCodeLookup(weatherCode)), 1);
+    lcd::displayStringCentered(String(detail::wmoCodeLookup(weatherCode)), 1);
   }
 };
 

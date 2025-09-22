@@ -118,35 +118,26 @@ struct ForecastDay {
 
   void displayWeatherName() {
     lcd::clear();
-    lcd::setCursor(3, 0);
-    lcd::print(date);
+    lcd::printStringCentered(date, 0);
     lcd::setCursor(0, 1);
     lcd::printStringCentered(String(detail::wmoCodeLookup(weatherCode)), 1);
   }
 
   void displayLoHi() {
     lcd::clear();
-    lcd::setCursor(3, 0);
-    lcd::printStringCentered(date);
+    lcd::printStringCentered(date, 0);
     lcd::setCursor(0, 1);
-    std::snprintf(detail::buf, 32, "% 05.1f", tempMax);
-    lcd::print(detail::buf);
-    lcd::print(" - ");
-    std::snprintf(detail::buf, 32, "% 05.1f", tempMin);
+    std::snprintf(detail::buf, 32, "% 05.1f /% 0.5.1f", tempMax, tempMin);
     lcd::print(detail::buf);
     lcd::print(detail::celsiusChars);
   }
 
   void displaySuntime() {
     lcd::clear();
-    lcd::setCursor(2, 0);
-    lcd::print("Rise");
-    lcd::setCursor(10, 0);
-    lcd::print("Down");
-    lcd::setCursor(2, 1);
-    lcd::print(sunrise);
-    lcd::setCursor(10, 1);
-    lcd::print(sundown);
+    std::snprintf(detail::buf, 32, "Sun  %s-%s", sunrise.c_str(), sundown.c_str());
+    lcd::printStringCentered(date, 0);
+    lcd::setCursor(0, 1);
+    lcd::print(String(detail::buf));
   }
 };
 

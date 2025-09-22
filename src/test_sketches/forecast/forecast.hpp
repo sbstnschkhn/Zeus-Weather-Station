@@ -121,7 +121,7 @@ struct ForecastDay {
     lcd::setCursor(3, 0);
     lcd::print(date);
     lcd::setCursor(0, 1);
-    lcd::print(detail::wmoCodeLookup(weatherCode));
+    lcd::printStringCentered(String(detail::wmoCodeLookup(weatherCode)), 1);
   }
 
   void displayLoHi() {
@@ -209,13 +209,12 @@ struct ForecastHour {
     lcd::print(buf);
     lcd::print(celsiusChars);
     lcd::setCursor(0, 1);
-    lcd::print(detail::wmoCodeLookup(weatherCode));
+    lcd::printStringCentered(String(detail::wmoCodeLookup(weatherCode)), 1);
   }
 };
 
 struct HourlyForecast {
   ForecastHour hours[24];
-  unsigned startHour;
 
   void update() {
     using namespace detail;
@@ -226,12 +225,7 @@ struct HourlyForecast {
     JSONVar temperature = hourly["temperature_2m"];
     JSONVar weatherCode = hourly["weather_code"];
 
-    unsigned currentHour, currentMinute;
-    getTime(currentHour, currentMinute);
-
-    startHour = currentHour;
-
-    for (unsigned i = startHour; i < 24; i++) {
+    for (unsigned i = 0; i < 24; i++) {
       hours[i].temperatureCelsius = jsonGetFloat(temperature[i]);
       hours[i].weatherCode = jsonGetInt(weatherCode[i]);
       hours[i].hour = i;
@@ -239,7 +233,7 @@ struct HourlyForecast {
   }
 
   void serialPrint() const {
-    for (int i = startHour; i < 24; i++) {
+    for (int i = 0; i < 24; i++) {
       hours[i].serialPrint();
       Serial.println();
     }

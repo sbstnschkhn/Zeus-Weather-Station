@@ -57,7 +57,7 @@ void loop() {
   hourlyForecast.update();
   hourlyForecast.serialPrint();
   delay(3000);
-  for (unsigned i = hourlyForecast.startHour; i < 24; i++) {
+  for (unsigned i = 0; i < 24; i++) {
     hourlyForecast.hours[i].display();
     delay(3000);
   }

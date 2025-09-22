@@ -69,6 +69,17 @@ namespace lcd {
       lcd.print(str);
     }
   }
+
+  void printStringCentered(String str, uint8_t row) {
+    int space = 16 - str.length();
+    if (space <= 0) {
+      lcd.setCursor(0, row);
+      lcd.print(str);
+    } else {
+      lcd.setCursor(space / 2, row);
+      lcd.print(str);
+    }
+  }
 }
 
 #endif

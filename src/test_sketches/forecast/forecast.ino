@@ -33,14 +33,16 @@ void setup() {
 
 forecast::DailyForecast dailyForecast;
 forecast::HourlyForecast hourlyForecast;
+unsigned hour, minute;
 
 void loop() {
+  forecast::detail::getTime(hour, minute);
+  Serial.printf("%u:%u\n", hour, minute);
+  lcd::displayString("  DailyForecast  ");
   dailyForecast.update();
   dailyForecast.serialPrint();
-
-  lcd::displayString("  DailyForecast  ");
   delay(3000);
-
+  
   for (unsigned i = 0; i < 5; i++) {
     lcd::clear();
     dailyForecast.days[i].displayWeatherName();
@@ -59,5 +61,4 @@ void loop() {
     hourlyForecast.hours[i].display();
     delay(3000);
   }
-
 }

@@ -5,6 +5,8 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
 #include <Arduino_JSON.h>
+#include <WiFiUdp.h>
+#include <NTPClient.h>
 
 #include "lcd.hpp"
 
@@ -47,14 +49,20 @@ namespace detail {
   }
 
   void getTime(unsigned &hour, unsigned &minute) {
-    const String url = "https://script.google.com/macros/s/AKfycbyd5AcbAnWi2Yn0xhFRbyzS4qMq1VucMVgVvhul5XqS9HkAyJY/exec?tz=Europe/Berlin";
-    String jsonString = makeGETRequest(url);
-    JSONVar json = JSON.parse(jsonString);
-    if (JSON.typeof(json) != String("object")) {
-      return; // leave existing values unchanged on parse failure
+    static WiFiUDP ntpUDP;
+    static NTPClient timeClient(ntpUDP, "pool.ntp.org", 7200, 60000); // GMT+2 (7200 seconds offset), update every 60 seconds
+    static bool ntpInitialized = false;
+    
+    if (!ntpInitialized) {
+      timeClient.begin();
+      ntpInitialized = true;
     }
-    hour = (unsigned)jsonGetInt(json["hours"], hour);
-    minute = (unsigned)jsonGetInt(json["minutes"], minute);
+    
+    if (timeClient.update()) {
+      hour = timeClient.getHours();
+      minute = timeClient.getMinutes();
+    }
+    // If update fails, hour and minute remain unchanged (previous values)
   }
 
   const char* wmoCodeLookup(uint8_t code) {
@@ -196,12 +204,12 @@ struct ForecastHour {
     lcd::setCursor(0, 0);
     std::snprintf(buf, 32, "%02u:00", hour);
     lcd::print(buf);
-    lcd::setCursor(7, 0);
-    lcd::print(detail::wmoCodeLookup(weatherCode));
-    lcd::setCursor(3, 1);
+    lcd::setCursor(9, 0);
     std::snprintf(buf, 32, "% 5.1f", temperatureCelsius);
     lcd::print(buf);
     lcd::print(celsiusChars);
+    lcd::setCursor(0, 1);
+    lcd::print(detail::wmoCodeLookup(weatherCode));
   }
 };
 

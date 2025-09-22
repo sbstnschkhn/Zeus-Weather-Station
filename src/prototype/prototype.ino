@@ -11,6 +11,7 @@
 #include "thermometer.h"
 #include "dht.h"
 #include "lcd.hpp"
+#include "forecast.hpp"
 
 WiFiClient client;
 
@@ -59,12 +60,14 @@ void tempHumMode() {
   // TODO: Switch state with IR
 }
 
-Forecast forecast;
+forecast::DailyForecast dailyForecast;
 
 void forecastMode() {
-  writeForecast(forecast);
-  for (const auto& entry : forecast.entries) {
-    lcd::displayForecastEntry(entry);
+  dailyForecast.update();
+  for (const auto& day : dailyForecast.days) {
+    day.displayWeatherName();
+    day.displayLoHi();
+    day.displaySuntime();
     delay(1500);
   }
   // TODO: Switch state with IR

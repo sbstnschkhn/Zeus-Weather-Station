@@ -5,14 +5,11 @@
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 #include <cstdio>
-#include "forecast.hpp"
 
 namespace lcd {
   LiquidCrystal_I2C lcd(0x27, 16, 2);
   // Temp buffer to write formatted strings to
   static char buf[32];
-  // degrees celsius string
-  static const char celsiusChars[2] = { 223, 'C' }; // code 223 roughly looks like the degree symbol, for some reason
 
   void init(uint8_t sdaPin, uint8_t sclPin) {
     Wire.setSDA(sdaPin);   // Pico W default SDA
@@ -44,6 +41,7 @@ namespace lcd {
   }
 
   void displayTemperatureHumidity(float temperature_celsius, float humidity) {
+    static const char celsiusChars[2] = { 223, 'C' }; // code 223 roughly looks like the degree symbol, for some reason
     clear();
     lcd.setCursor(3, 0);
     lcd.print(celsiusChars);
@@ -52,23 +50,10 @@ namespace lcd {
     lcd.print(buf);
 
     lcd.setCursor(11, 0);
-    lcd.print("%H");
+    lcd.print("H%");
     lcd.setCursor(10, 1);
     std::snprintf(buf, 32, "%04.1f", humidity);
     lcd.print(buf);
-  }
-
-  void displayForecastEntry(const ForecastHour& forecast) {
-    clear();
-    lcd.setCursor(3, 0);
-    lcd.print(forecast.date);
-    lcd.setCursor(0, 1);
-    std::snprintf(buf, 32, "% 05.1f", forecast.tempMax);
-    lcd.print(buf);
-    lcd.print(" - ");
-    std::snprintf(buf, 32, "% 05.1f", forecast.tempMin);
-    lcd.print(buf);
-    lcd.print(celsiusChars);
   }
 
   void displayString(String str) {
@@ -81,6 +66,17 @@ namespace lcd {
       lcd.print(str.substring(newlineIndex + 1));
     } else {
       lcd.setCursor(0, 0);
+      lcd.print(str);
+    }
+  }
+
+  void printStringCentered(String str, uint8_t row) {
+    int space = 16 - str.length();
+    if (space <= 0) {
+      lcd.setCursor(0, row);
+      lcd.print(str);
+    } else {
+      lcd.setCursor(space / 2, row);
       lcd.print(str);
     }
   }

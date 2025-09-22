@@ -31,18 +31,34 @@ void setup() {
   }
 }
 
-Forecast forecast;
+forecast::DailyForecast dailyForecast;
+forecast::HourlyForecast hourlyForecast;
+unsigned hour, minute;
 
 void loop() {
-  writeForecast(forecast);
-
-  lcd::displayString("  The Forecast  ");
+  forecast::detail::getTime(hour, minute);
+  Serial.printf("%u:%u\n", hour, minute);
+  lcd::displayString("  DailyForecast  ");
+  dailyForecast.update();
+  dailyForecast.serialPrint();
   delay(3000);
-
+  
   for (unsigned i = 0; i < 5; i++) {
     lcd::clear();
-    forecast.serialPrint();
-    lcd::displayForecastEntry(forecast.days[i]);
-    delay(5000);
+    dailyForecast.days[i].displayWeatherName();
+    delay(2000);
+    dailyForecast.days[i].displayLoHi();
+    delay(2000);
+    dailyForecast.days[i].displaySuntime();
+    delay(2000);
+  }
+
+  lcd::displayString("  HourlyForecast  ");
+  hourlyForecast.update();
+  hourlyForecast.serialPrint();
+  delay(3000);
+  for (unsigned i = 0; i < 24; i++) {
+    hourlyForecast.hours[i].display();
+    delay(3000);
   }
 }

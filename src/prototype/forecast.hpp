@@ -22,7 +22,7 @@ String makeRequest(String url) {
   http.end();
 }
 
-struct ForecastEntry {
+struct ForecastDay {
   String date;
   float tempMin;
   float tempMax;
@@ -32,8 +32,8 @@ struct ForecastEntry {
   }
 };
 
-struct Forecast {
-  ForecastEntry entries[5];
+struct DailyForecast {
+  ForecastDay entries[5];
 
   void serialPrint() const {
     for (const auto& entry : entries) {
@@ -42,7 +42,7 @@ struct Forecast {
   }
 };
 
-void writeForecast(Forecast& forecast) {
+void writeForecast(DailyForecast& forecast) {
   String jsonString = makeRequest(weatherUrl);
   JSONVar json = JSON.parse(jsonString);
 

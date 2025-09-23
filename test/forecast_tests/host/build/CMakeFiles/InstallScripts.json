@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

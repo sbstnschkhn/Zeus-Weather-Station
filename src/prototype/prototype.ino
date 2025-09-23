@@ -192,13 +192,13 @@ void checkRemoteInput() {
               state.selectedDay = (state.selectedDay + 1) % 5;
               break;
             case BTN_REWIND:
-              state.selectedDay = (state.selectedDay - 1) % 5;
+                state.selectedDay = (state.selectedDay == 0) ? 4 : (state.selectedDay - 1);
               break;
             case BTN_PLUS:
               state.selectedDayDisplay = (state.selectedDayDisplay + 1) % 3;
               break;
             case BTN_MINUS:
-              state.selectedDayDisplay = (state.selectedDayDisplay - 1) % 3;
+                state.selectedDayDisplay = (state.selectedDayDisplay == 0) ? 2 : (state.selectedDayDisplay - 1);
               break;
           }
           break;
@@ -209,7 +209,7 @@ void checkRemoteInput() {
               state.selectedHour = (state.selectedHour + 1) % 24;
               break;
             case BTN_REWIND:
-              state.selectedHour = (state.selectedHour - 1) % 24;
+                state.selectedHour = (state.selectedHour == 0) ? 23 : (state.selectedHour - 1);
               break;
           }
           break;

@@ -76,7 +76,6 @@ struct State {
         break;
       }
       case DAILY_FORECAST_MODE: {
-        dailyForecast.update();
         switch (selectedDayDisplay) {
           case 0:
             dailyForecast.days[selectedDay].displayWeatherName(); break;
@@ -88,7 +87,6 @@ struct State {
         break;
       }
       case HOURLY_FORECAST_MODE: {
-        hourlyForecast.update();
         hourlyForecast.hours[selectedHour].display();
         break;
       }
@@ -97,16 +95,17 @@ struct State {
 
   void update() {
     // Periodic temp/humidity send when in TEMP_HUM_MODE (runs regardless of button presses)
-    if (selectedMode == TEMP_HUM_MODE) {
-      if (millis() - lastTempSend >= tempSendInterval) {
-        temperature = readDHTTemperature();
-        humidity = readDHTHumidity();
-        ThingSpeak.setField(1, temperature);
-        ThingSpeak.setField(2, humidity);
-        int result = ThingSpeak.writeFields(channelID, apiKey);
-        if (result == 200) blink_led();
-        lastTempSend = millis();
-      }
+    if (millis() - lastTempSend >= tempSendInterval) {
+      temperature = readDHTTemperature();
+      humidity = readDHTHumidity();
+      ThingSpeak.setField(1, temperature);
+      ThingSpeak.setField(2, humidity);
+      int result = ThingSpeak.writeFields(channelID, apiKey);
+      if (result == 200) blink_led();
+      lastTempSend = millis();
+
+      // Additionally, if we are currently displaying temp/hum, update
+      lcd::displayTemperatureHumidity(temperature, humidity);
     }
     if (flagCode) {
       unsigned long irValue = IR_Decode(flagCode);

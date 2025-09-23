@@ -97,6 +97,8 @@ enum Modes {
 };
 
 struct State {
+  // Used for REPEAT presses
+  RemoteButton lastButton;
   unsigned selectedDay;
   unsigned selectedDayDisplay;
   unsigned selectedHour;
@@ -148,7 +150,7 @@ struct State {
   }
 
   static State create() {
-    return State{0, 0, 0, 0};
+    return State{BTN_1, 0, 0, 0, 0};
   }
 };
 
@@ -159,6 +161,12 @@ void checkRemoteInput() {
   if (flagCode) {
     unsigned long irValue = IR_Decode(flagCode);
     RemoteButton button = IR_GetButton(irValue);
+
+    if(button == REPEAT) {
+      button = state.lastButton;
+    } else {
+      state.lastButton = button;
+    }
     
     // Only process if enough time has passed since last switch (debounce)
     if (millis() - lastModeSwitch > MODE_SWITCH_DEBOUNCE) {

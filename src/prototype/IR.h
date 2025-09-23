@@ -27,7 +27,7 @@ enum RemoteButton {
   BTN_8 = 0xFF4AB5,
   BTN_MINUS = 0xFF9867,
   BTN_9 = 0xFF52AD,
-  BTN_UNKNOWN = 0xFFFFFFFF
+  REPEAT = 0xFFFFFFFF
 };
 
 void IR_Init(int pin);

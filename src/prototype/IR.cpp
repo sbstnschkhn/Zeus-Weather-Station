@@ -100,7 +100,7 @@ const char* IR_GetButtonName(unsigned long code) {
     case BTN_8:       return "8";
     case BTN_MINUS:   return "MINUS";
     case BTN_9:       return "9";
-    case BTN_UNKNOWN: return "REPEAT";
+    case REPEAT: return "REPEAT";
     default:          return "UNKNOWN";
   }
 }
@@ -127,7 +127,7 @@ RemoteButton IR_GetButton(unsigned long code) {
     case BTN_8:       return BTN_8;
     case BTN_MINUS:   return BTN_MINUS;
     case BTN_9:       return BTN_9;
-    case BTN_UNKNOWN: return BTN_UNKNOWN;
-    default:          return BTN_UNKNOWN;
+    case REPEAT: return REPEAT;
+    default:          return REPEAT;
   }
 }

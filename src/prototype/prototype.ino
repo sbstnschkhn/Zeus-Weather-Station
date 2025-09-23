@@ -105,7 +105,7 @@ struct State {
       lastTempSend = millis();
 
       // Additionally, if we are currently displaying temp/hum, update
-      lcd::displayTemperatureHumidity(temperature, humidity);
+      if (selectedMode == TEMP_HUM_MODE) lcd::displayTemperatureHumidity(temperature, humidity);
     }
     if (flagCode) {
       unsigned long irValue = IR_Decode(flagCode);

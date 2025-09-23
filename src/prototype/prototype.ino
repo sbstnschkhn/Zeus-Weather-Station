@@ -12,6 +12,9 @@
 #include "dht.h"
 #include "lcd.hpp"
 #include "forecast.hpp"
+#include "IR.h"
+
+#define IR_PIN 17
 
 WiFiClient client;
 
@@ -30,6 +33,47 @@ float readInternalTemperature() {
 }
 
 std::function<void (void)> activeMode;
+unsigned long lastModeSwitch = 0;
+const unsigned long MODE_SWITCH_DEBOUNCE = 200; // 500ms debounce
+
+// Function to check for IR remote input and handle mode switching
+void checkRemoteInput() {
+  if (flagCode) {
+    unsigned long irValue = IR_Decode(flagCode);
+    RemoteButton button = IR_GetButton(irValue);
+    
+    // Only process if enough time has passed since last switch (debounce)
+    if (millis() - lastModeSwitch > MODE_SWITCH_DEBOUNCE) {
+      switch (button) {
+        case BTN_1:
+          if (activeMode.target<void()>() != tempHumMode) {
+            activeMode = tempHumMode;
+            lastModeSwitch = millis();
+            Serial.println("Switched to Temperature/Humidity Mode");
+            lcd::clear();
+            blink_led();
+          }
+          break;
+          
+        case BTN_2:
+          if (activeMode.target<void()>() != forecastMode) {
+            activeMode = forecastMode;
+            lastModeSwitch = millis();
+            Serial.println("Switched to Forecast Mode");
+            lcd::clear();
+            blink_led();
+          }
+          break;
+          
+        default:
+          // Ignore other buttons
+          break;
+      }
+    }
+    
+    IR_Release();
+  }
+}
 
 void tempHumMode() {
   float temp = readDHTTemperature();
@@ -56,21 +100,34 @@ void tempHumMode() {
   }
 
   delay(1000);
-
-  // TODO: Switch state with IR
 }
 
 forecast::DailyForecast dailyForecast;
 
 void forecastMode() {
-  dailyForecast.update();
-  for (const auto& day : dailyForecast.days) {
-    day.displayWeatherName();
-    day.displayLoHi();
-    day.displaySuntime();
-    delay(1500);
+  static bool forecastInitialized = false;
+  static unsigned long lastUpdate = 0;
+  const unsigned long UPDATE_INTERVAL = 300000; // Update every 5 minutes
+  
+  // Update forecast data periodically
+  if (!forecastInitialized || (millis() - lastUpdate > UPDATE_INTERVAL)) {
+    Serial.println("Updating weather forecast...");
+    dailyForecast.update();
+    forecastInitialized = true;
+    lastUpdate = millis();
   }
-  // TODO: Switch state with IR
+  
+  // Display today's forecast (first day)
+  if (forecastInitialized) {
+    Serial.println("Displaying weather forecast...");
+    dailyForecast.days[0].displayWeatherName();
+  } else {
+    Serial.println("Fehler beim Abrufen der Wettervorhersage");
+    lcd::clear();
+    lcd::printStringCentered("Forecast Error", 0);
+  }
+
+  delay(1000);
 }
 
 void setup() {
@@ -94,10 +151,15 @@ void setup() {
   Serial.println("Verbunden!");
   ThingSpeak.begin(client);
 
+  // Initialize IR remote
+  IR_Init(IR_PIN);
+  Serial.println("IR remote initialized");
+
   activeMode = tempHumMode;
 }
 
 
 void loop() {
+  checkRemoteInput();
   activeMode();
 }

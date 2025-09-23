@@ -52,6 +52,11 @@ struct State {
   forecast::DailyForecast dailyForecast;
   forecast::HourlyForecast hourlyForecast;
 
+  float temperature = 0.0, humidity = 0.0;
+  // periodic send timing
+  unsigned long lastTempSend;
+  unsigned long tempSendInterval; // ms
+
   void selectNextDay() {
     selectedDay = (selectedDay + 1) % 5;
   }
@@ -67,12 +72,7 @@ struct State {
   void display() {
     switch (selectedMode) {
       case TEMP_HUM_MODE: {
-        float temp = readDHTTemperature();
-        float hum = readDHTHumidity();
-        lcd::displayTemperatureHumidity(temp, hum);
-        ThingSpeak.setField(1, temp);
-        ThingSpeak.setField(2, hum);
-        int result = ThingSpeak.writeFields(channelID, apiKey);
+        lcd::displayTemperatureHumidity(temperature, humidity);
         break;
       }
       case DAILY_FORECAST_MODE: {
@@ -96,6 +96,18 @@ struct State {
   }
 
   void update() {
+    // Periodic temp/humidity send when in TEMP_HUM_MODE (runs regardless of button presses)
+    if (selectedMode == TEMP_HUM_MODE) {
+      if (millis() - lastTempSend >= tempSendInterval) {
+        temperature = readDHTTemperature();
+        humidity = readDHTHumidity();
+        ThingSpeak.setField(1, temperature);
+        ThingSpeak.setField(2, humidity);
+        int result = ThingSpeak.writeFields(channelID, apiKey);
+        if (result == 200) blink_led();
+        lastTempSend = millis();
+      }
+    }
     if (flagCode) {
       unsigned long irValue = IR_Decode(flagCode);
       RemoteButton button = IR_GetButton(irValue);
@@ -114,16 +126,24 @@ struct State {
             break;
           case BTN_2:
             selectedMode = DAILY_FORECAST_MODE;
+            dailyForecast.update();
             break;
           case BTN_3:
             selectedMode = HOURLY_FORECAST_MODE;
+            hourlyForecast.update();
             break;
           default:
             break;
         }
 
         switch (selectedMode) {
-          default: break;
+          case TEMP_HUM_MODE: {
+            temperature = readDHTTemperature();
+            humidity = readDHTHumidity();
+            ThingSpeak.setField(1, temperature);
+            ThingSpeak.setField(2, humidity);
+            int result = ThingSpeak.writeFields(channelID, apiKey);
+          }
           case DAILY_FORECAST_MODE: {
             switch (button) {
               case BTN_SKIP:
@@ -171,6 +191,12 @@ struct State {
     s.selectedMode = 0;
     s.lastModeSwitch = 0;
     s.modeSwitchDebounce = 200;
+    s.lastTempSend = 0;
+    s.tempSendInterval = 20000; // 20 seconds
+    s.dailyForecast.update();
+    s.hourlyForecast.update();
+    s.temperature = readDHTTemperature();
+    s.humidity = readDHTHumidity();
     return s;
   }
 };
@@ -206,6 +232,8 @@ void setup() {
   Serial.println("IR remote initialized");
 
   state = State::create();
+  // 
+  state.update();
   state.display();
 }
 

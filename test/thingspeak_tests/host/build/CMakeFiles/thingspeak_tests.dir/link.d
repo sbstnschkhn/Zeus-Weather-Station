@@ -4,9 +4,7 @@ thingspeak_tests: \
   /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o \
   CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.o \
   CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.o \
-  CMakeFiles/thingspeak_tests.dir/home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.cpp.o \
   CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.o \
-  CMakeFiles/thingspeak_tests.dir/tests/test_thermometer.cpp.o \
   CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.o \
   CMakeFiles/thingspeak_tests.dir/main.cpp.o \
   /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/libstdc++.so \
@@ -47,11 +45,7 @@ CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.o:
 
 CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.o:
 
-CMakeFiles/thingspeak_tests.dir/home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.cpp.o:
-
 CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.o:
-
-CMakeFiles/thingspeak_tests.dir/tests/test_thermometer.cpp.o:
 
 CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.o:
 

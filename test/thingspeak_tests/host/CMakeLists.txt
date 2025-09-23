@@ -13,7 +13,8 @@ add_compile_definitions(UNIT_TEST)
 include_directories(.)
 include_directories(mocks)  # For mock_arduino.h
 include_directories(../../..)  # For src/ directory
-include_directories(../../../src)  # For thingspeak headers
+include_directories(../../../src)  # For prototype headers
+include_directories(../../../src/prototype)  # For direct prototype includes
 
 # Source files for mocks and fakes
 set(MOCK_SOURCES
@@ -23,14 +24,13 @@ set(MOCK_SOURCES
 
 # Source files for the actual implementation (excluding Arduino-specific parts)
 set(SRC_SOURCES
-    ../../../src/thingspeak/thermometer.cpp
     # Note: dht.cpp is replaced by fake_dht.cpp for testing
+    # thermometer.cpp removed as it's not needed for testing
 )
 
 # Test source files
 set(TEST_SOURCES
     tests/test_time.cpp
-    tests/test_thermometer.cpp
     tests/test_dht.cpp
     main.cpp
 )

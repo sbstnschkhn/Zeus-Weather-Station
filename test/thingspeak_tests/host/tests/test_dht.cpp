@@ -1,5 +1,5 @@
 #include "mock_arduino.h"
-#include "thingspeak/dht.h"
+#include "prototype/dht.h"
 #include "fakes/fake_dht.h"
 #include <iostream>
 

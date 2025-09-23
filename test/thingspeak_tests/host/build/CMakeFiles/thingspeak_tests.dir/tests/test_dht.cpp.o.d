@@ -155,5 +155,5 @@ CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.o: \
  /usr/include/c++/15.2.1/bits/chrono.h /usr/include/c++/15.2.1/ratio \
  /usr/include/c++/15.2.1/limits /usr/include/c++/15.2.1/ctime \
  /usr/include/c++/15.2.1/bits/parse_numbers.h \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/../../../src/thingspeak/dht.h \
+ /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/../../../src/prototype/dht.h \
  /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/./fakes/fake_dht.h

@@ -153,30 +153,6 @@ fakes/fake_dht.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/thingspeak_tests.dir/build.make CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.s
 .PHONY : fakes/fake_dht.cpp.s
 
-home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.o: home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.cpp.o
-.PHONY : home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.o
-
-# target to build an object file
-home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/thingspeak_tests.dir/build.make CMakeFiles/thingspeak_tests.dir/home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.cpp.o
-.PHONY : home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.cpp.o
-
-home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.i: home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.cpp.i
-.PHONY : home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.i
-
-# target to preprocess a source file
-home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/thingspeak_tests.dir/build.make CMakeFiles/thingspeak_tests.dir/home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.cpp.i
-.PHONY : home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.cpp.i
-
-home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.s: home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.cpp.s
-.PHONY : home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.s
-
-# target to generate assembly for a file
-home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/thingspeak_tests.dir/build.make CMakeFiles/thingspeak_tests.dir/home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.cpp.s
-.PHONY : home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.cpp.s
-
 main.o: main.cpp.o
 .PHONY : main.o
 
@@ -249,30 +225,6 @@ tests/test_dht.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/thingspeak_tests.dir/build.make CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.s
 .PHONY : tests/test_dht.cpp.s
 
-tests/test_thermometer.o: tests/test_thermometer.cpp.o
-.PHONY : tests/test_thermometer.o
-
-# target to build an object file
-tests/test_thermometer.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/thingspeak_tests.dir/build.make CMakeFiles/thingspeak_tests.dir/tests/test_thermometer.cpp.o
-.PHONY : tests/test_thermometer.cpp.o
-
-tests/test_thermometer.i: tests/test_thermometer.cpp.i
-.PHONY : tests/test_thermometer.i
-
-# target to preprocess a source file
-tests/test_thermometer.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/thingspeak_tests.dir/build.make CMakeFiles/thingspeak_tests.dir/tests/test_thermometer.cpp.i
-.PHONY : tests/test_thermometer.cpp.i
-
-tests/test_thermometer.s: tests/test_thermometer.cpp.s
-.PHONY : tests/test_thermometer.s
-
-# target to generate assembly for a file
-tests/test_thermometer.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/thingspeak_tests.dir/build.make CMakeFiles/thingspeak_tests.dir/tests/test_thermometer.cpp.s
-.PHONY : tests/test_thermometer.cpp.s
-
 tests/test_time.o: tests/test_time.cpp.o
 .PHONY : tests/test_time.o
 
@@ -309,9 +261,6 @@ help:
 	@echo "... fakes/fake_dht.o"
 	@echo "... fakes/fake_dht.i"
 	@echo "... fakes/fake_dht.s"
-	@echo "... home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.o"
-	@echo "... home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.i"
-	@echo "... home/tristan/Documents/git/Zeus-Weather-Station/src/thingspeak/thermometer.s"
 	@echo "... main.o"
 	@echo "... main.i"
 	@echo "... main.s"
@@ -321,9 +270,6 @@ help:
 	@echo "... tests/test_dht.o"
 	@echo "... tests/test_dht.i"
 	@echo "... tests/test_dht.s"
-	@echo "... tests/test_thermometer.o"
-	@echo "... tests/test_thermometer.i"
-	@echo "... tests/test_thermometer.s"
 	@echo "... tests/test_time.o"
 	@echo "... tests/test_time.i"
 	@echo "... tests/test_time.s"

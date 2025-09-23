@@ -11,6 +11,7 @@
 #include "thermometer.h"
 #include "dht.h"
 #include "lcd.hpp"
+#include "dma.h"
 
 WiFiClient client;
 
@@ -75,6 +76,9 @@ void setup() {
   lcd::init(4, 5); // LCD is connected to GP4 (SDA), GP5 (SCL)
   adc_init();
   adc_set_temp_sensor_enabled(true);
+  
+  dmaSetup();
+  startMinuteCycle();
 
   initDHT();               // initialize DHT once
   delay(1500);             // allow sensor to stabilize
@@ -97,4 +101,10 @@ void setup() {
 
 void loop() {
   activeMode();
+  
+   if (minuteReady()) {
+    processMinute();
+    startMinuteCycle();   // continuous cycles
+  }
+  __wfi();
 }

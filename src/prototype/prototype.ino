@@ -32,8 +32,7 @@ float readInternalTemperature() {
   return temperature;
 }
 
-unsigned long lastModeSwitch = 0;
-const unsigned long MODE_SWITCH_DEBOUNCE = 200; // 500ms debounce
+// lastModeSwitch and debounce moved into State
 
 enum Modes {
   TEMP_HUM_MODE = 0,
@@ -48,6 +47,8 @@ struct State {
   unsigned selectedDayDisplay;
   unsigned selectedHour;
   unsigned selectedMode;
+  unsigned long lastModeSwitch;
+  unsigned long modeSwitchDebounce;
   forecast::DailyForecast dailyForecast;
   forecast::HourlyForecast hourlyForecast;
 
@@ -105,8 +106,8 @@ struct State {
         lastButton = button;
       }
       
-      // Only process if enough time has passed since last switch (debounce)
-      if (millis() - lastModeSwitch > MODE_SWITCH_DEBOUNCE) {
+  // Only process if enough time has passed since last switch (debounce)
+  if (millis() - lastModeSwitch > modeSwitchDebounce) {
         switch (button) {
           case BTN_1:
             selectedMode = TEMP_HUM_MODE;
@@ -152,6 +153,7 @@ struct State {
             break;
           }
         }
+        lastModeSwitch = millis();
       }
 
       display();
@@ -161,7 +163,15 @@ struct State {
   }
 
   static State create() {
-    return State{BTN_1, 0, 0, 0, 0};
+    State s;
+    s.lastButton = BTN_1;
+    s.selectedDay = 0;
+    s.selectedDayDisplay = 0;
+    s.selectedHour = 0;
+    s.selectedMode = 0;
+    s.lastModeSwitch = 0;
+    s.modeSwitchDebounce = 200;
+    return s;
   }
 };
 

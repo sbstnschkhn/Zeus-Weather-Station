@@ -32,5 +32,5 @@ bool burstActive();
 void stopSampling();
 
 // Provided by thermometer.cpp
-void processMinute();
+float processMinute();
 double rawToTempC(uint16_t raw12);

@@ -99,6 +99,7 @@ struct State {
     if (millis() - lastTempSend >= tempSendInterval) {
       temperature = readDHTTemperature();
       humidity = readDHTHumidity();
+      lastTempSend = millis();
     // Additionally, if we are currently displaying temp/hum, update
       if (selectedMode == TEMP_HUM_MODE) lcd::displayTemperatureHumidity(temperature, humidity);
     }
@@ -183,7 +184,7 @@ struct State {
     s.lastModeSwitch = 0;
     s.modeSwitchDebounce = 200;
     s.lastTempSend = 0;
-    s.tempSendInterval = 40000; // 40 seconds
+    s.tempSendInterval = 20000; // 20 seconds
     s.dailyForecast.update();
     s.hourlyForecast.update();
     s.temperature = readDHTTemperature();
@@ -236,12 +237,12 @@ void loop() {
   state.update();
   
    if (minuteReady()) {
-    dma_temp = processMinute();
-    temperature = readDHTTemperature();
-    humidity = readDHTHumidity();
-    ThingSpeak.setField(1, temperature);
-    ThingSpeak.setField(2, humidity);
-    ThingSpeak.setField(3, dma_temp);
+    state.dma_temp = processMinute();
+    state.temperature = readDHTTemperature();
+    state.humidity = readDHTHumidity();
+    ThingSpeak.setField(1, state.temperature);
+    ThingSpeak.setField(2, state.humidity);
+    ThingSpeak.setField(3, state.dma_temp);
     int result = ThingSpeak.writeFields(channelID, apiKey);
     if (result == 200) blink_led();
 

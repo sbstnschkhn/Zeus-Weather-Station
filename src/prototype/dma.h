@@ -16,7 +16,7 @@
 
 // Thermistor constants (shared)
 #define V_SUPPLY               3.3
-#define R_FIXED                10000.0
+#define RESISTOR                10000.0
 #define T0_K                   (273.15 + 25.0)
 #define BETA                   3950.0
 

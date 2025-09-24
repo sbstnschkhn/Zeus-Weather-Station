@@ -243,7 +243,14 @@ void loop() {
     ThingSpeak.setField(2, humidity);
     ThingSpeak.setField(3, dma_temp);
     int result = ThingSpeak.writeFields(channelID, apiKey);
-    if (result == 200) blink_led();
+    if (writeResult == 200) {
+      Serial.print("SUCCESS (200)");
+      blink_led();
+    } else {
+      Serial.print("ERROR (");
+      Serial.print(writeResult);
+      Serial.print(")");
+    }
 
     startMinuteCycle();   // continuous cycles
   }

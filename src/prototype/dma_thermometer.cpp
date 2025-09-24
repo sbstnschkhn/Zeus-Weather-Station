@@ -9,7 +9,7 @@ double rawToTempC(uint16_t raw12) {
   return tempK - 273.15;
 }
 
-void processMinute() {
+float processMinute() {
   Serial.println("\nAll 100 samples:");
   uint32_t sumRaw = 0;
   double sumTemp = 0.0;
@@ -62,4 +62,5 @@ void processMinute() {
     }
   }
   Serial.println();
+  return avgTempC;
 }

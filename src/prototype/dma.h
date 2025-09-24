@@ -4,6 +4,7 @@
 #include "hardware/adc.h"
 #include "hardware/dma.h"
 #include "pico/time.h"
+#include "ThingSpeak.h"
 
 
 #define PIN_ADC0               26

@@ -44,6 +44,12 @@ void processMinute() {
   Serial.print("V=");
   Serial.print(avgVoltage, 4);
   Serial.print(" Avg C=");
-  if (isnan(avgTempC)) Serial.print("NaN"); else Serial.print(avgTempC, 2);
+  if (isnan(avgTempC)){
+    Serial.print("NaN");
+  }else {
+    Serial.print(avgTempC, 2);
+    ThingSpeak.setField(avgTempC,3);
+    ThingSpeak.writeFields(3007157, "2OBA5P8QXAPHUOOP");
+  }
   Serial.println();
 }

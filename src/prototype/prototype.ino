@@ -143,7 +143,7 @@ struct State {
             humidity = readDHTHumidity();
             ThingSpeak.setField(1, temperature);
             ThingSpeak.setField(2, humidity);
-            int result = ThingSpeak.writeFields(channelID, apiKey);
+            ThingSpeak.writeFields(channelID, apiKey);
           }
           case DAILY_FORECAST_MODE: {
             switch (button) {

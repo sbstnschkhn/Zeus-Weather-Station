@@ -48,18 +48,6 @@ float processMinute() {
     Serial.print("NaN");
   } else {
     Serial.print(avgTempC, 2);
-    ThingSpeak.setField(3, avgTempC);
-    int writeResult = ThingSpeak.writeFields(3007157, "2OBA5P8QXAPHUOOP");
-    
-    // Debug ThingSpeak write result
-    Serial.print(" | ThingSpeak: ");
-    if (writeResult == 200) {
-      Serial.print("SUCCESS (200)");
-    } else {
-      Serial.print("ERROR (");
-      Serial.print(writeResult);
-      Serial.print(")");
-    }
   }
   Serial.println();
   return avgTempC;

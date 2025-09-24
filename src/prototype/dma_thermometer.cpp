@@ -38,7 +38,7 @@ void processMinute() {
 
   double avgRaw = (double)sumRaw / TOTAL_SAMPLES;
   double avgVoltage = avgRaw * (V_SUPPLY / 4095.0);
-  double avgTempC = validT ? (sumTemp / validT) : NAN;
+  float avgTempC = validT ? (sumTemp / validT) : NAN;
 
   Serial.println("\nSummary:");
   Serial.print("V=");
@@ -46,10 +46,20 @@ void processMinute() {
   Serial.print(" Avg C=");
   if (isnan(avgTempC)){
     Serial.print("NaN");
-  }else {
+  } else {
     Serial.print(avgTempC, 2);
-    ThingSpeak.setField(avgTempC,3);
-    ThingSpeak.writeFields(3007157, "2OBA5P8QXAPHUOOP");
+    ThingSpeak.setField(3, avgTempC);
+    int writeResult = ThingSpeak.writeFields(3007157, "2OBA5P8QXAPHUOOP");
+    
+    // Debug ThingSpeak write result
+    Serial.print(" | ThingSpeak: ");
+    if (writeResult == 200) {
+      Serial.print("SUCCESS (200)");
+    } else {
+      Serial.print("ERROR (");
+      Serial.print(writeResult);
+      Serial.print(")");
+    }
   }
   Serial.println();
 }

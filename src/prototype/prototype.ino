@@ -56,6 +56,9 @@ struct State {
   unsigned long lastRefresh;
   unsigned long tempRefreshInterval; // ms
 
+  // Display state management
+  bool displayOn = true;
+
   void selectNextDay() {
     selectedDay = (selectedDay + 1) % 5;
   }
@@ -68,7 +71,24 @@ struct State {
     selectedMode = (selectedMode + 1) % 3;
   }
 
+  void toggleDisplay() {
+    displayOn = !displayOn;
+    if (displayOn) {
+      lcd::setBacklight(true);  // Turn backlight ON
+      // Display current state immediately
+      display();
+    } else {
+      lcd::clear();
+      lcd::setBacklight(false); // Turn backlight OFF
+    }
+  }
+
   void display() {
+    // Only update display if it's turned on
+    if (!displayOn) {
+      return;
+    }
+    
     switch (selectedMode) {
       case TEMP_HUM_MODE: {
         lcd::displayTemperatureHumidity(temperature, humidity);
@@ -98,9 +118,12 @@ struct State {
       temperature = readDHTTemperature();
       humidity = readDHTHumidity();
       lastRefresh = millis();
-    // Additionally, if we are currently displaying temp/hum, update
-      if (selectedMode == TEMP_HUM_MODE) lcd::displayTemperatureHumidity(temperature, humidity);
+      // Additionally, if we are currently displaying temp/hum, update (only if display is on)
+      if (selectedMode == TEMP_HUM_MODE && displayOn) {
+        lcd::displayTemperatureHumidity(temperature, humidity);
+      }
     }
+    
     if (flagCode) {
       unsigned long irValue = IR_Decode(flagCode);
       RemoteButton button = IR_GetButton(irValue);
@@ -111,8 +134,16 @@ struct State {
         lastButton = button;
       }
       
-  // Only process if enough time has passed since last switch (debounce)
-  if (millis() - lastModeSwitch > modeSwitchDebounce) {
+      // Handle POWER button first - can be pressed anytime to toggle display
+      if (button == BTN_POWER && (millis() - lastModeSwitch > modeSwitchDebounce)) {
+        toggleDisplay();
+        lastModeSwitch = millis();
+        IR_Release();
+        return; // Exit early after handling power
+      }
+      
+      // Only process other buttons if enough time has passed since last switch (debounce)
+      if (millis() - lastModeSwitch > modeSwitchDebounce) {
         switch (button) {
           case BTN_1:
             selectedMode = TEMP_HUM_MODE;
@@ -183,6 +214,7 @@ struct State {
     s.modeSwitchDebounce = 200;
     s.lastRefresh = 0;
     s.tempRefreshInterval = 20000; // 20 seconds
+    s.displayOn = true; // Display starts ON
     s.dailyForecast.update();
     s.hourlyForecast.update();
     s.temperature = readDHTTemperature();
@@ -221,6 +253,7 @@ void setup() {
   // Initialize IR remote
   IR_Init(IR_PIN);
   Serial.println("IR remote initialized");
+  Serial.println("Press POWER button to toggle display on/off");
 
   state = State::create();
   // 

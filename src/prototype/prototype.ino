@@ -13,8 +13,10 @@
 #include "lcd.hpp"
 #include "forecast.hpp"
 #include "IR.h"
+#include "dma.h"
 
 #define IR_PIN 17
+
 
 WiFiClient client;
 
@@ -209,6 +211,9 @@ void setup() {
   lcd::init(4, 5); // LCD is connected to GP4 (SDA), GP5 (SCL)
   adc_init();
   adc_set_temp_sensor_enabled(true);
+  
+  dmaSetup();
+  startMinuteCycle();
 
   initDHT();               // initialize DHT once
   delay(1500);             // allow sensor to stabilize
@@ -239,4 +244,10 @@ void setup() {
 void loop() {
   delay(100);
   state.update();
+  
+   if (minuteReady()) {
+    processMinute();
+    startMinuteCycle();   // continuous cycles
+  }
+  __wfi();
 }

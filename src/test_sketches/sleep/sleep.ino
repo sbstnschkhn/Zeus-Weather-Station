@@ -1,7 +1,7 @@
-// Raspberry Pi Pico / Pico 2 W timed sleep demo (Arduino)
-// - Awake 5s, then sleep 5s, repeat
-// - Uses Pico SDK sleep API; switches to ROSC before sleep to reduce power
-// - Reinitializes USB Serial after wake (USB can drop during sleep)
+// Raspberry Pi Pico / Pico 2 W sleep library
+// - Provides enterSleep() and wakeUp() functions for easy integration
+// - Supports both timer-based and GPIO-based wake events
+// - Uses Pico SDK sleep API with conservative clock gating
 
 #include <Arduino.h>
 
@@ -12,19 +12,20 @@ extern "C" {
 #include "pico/time.h"
 }
 
-// Adjustable durations (milliseconds)
-static const uint32_t ACTIVE_MS = 5000;
-static const uint32_t SLEEP_MS  = 5000;
-
-// GPIO pin for external wake (connect button between pin and GND)
-#define WAKE_PIN 0
+// Default configurations
+static const uint32_t DEFAULT_ACTIVE_MS = 5000;
+static const uint32_t DEFAULT_SLEEP_MS  = 5000;
+static const uint8_t  DEFAULT_WAKE_PIN  = 0;
 
 #ifndef LED_BUILTIN
 #define LED_BUILTIN 25
 #endif
 
+// Sleep state variables
 static volatile bool g_wakeup_flag = false;
 static volatile bool g_gpio_wake = false;
+static alarm_id_t g_sleep_alarm = -1;
+static uint8_t g_current_wake_pin = DEFAULT_WAKE_PIN;
 
 // GPIO interrupt for external wake
 void gpio_wake_isr() {
@@ -38,31 +39,45 @@ static int64_t wakeup_callback(alarm_id_t id, void *user_data) {
   return 0; // Don't reschedule
 }
 
-static void enterRP2350Sleep_ms(uint32_t ms) {
-  Serial.println("Entering RP2350 SLEEP state with conservative clock gating...");
-  Serial.print("Will wake after ");
-  Serial.print(ms);
-  Serial.print("ms or GPIO interrupt on pin ");
-  Serial.println(WAKE_PIN);
+// Initialize sleep functionality
+void initializeSleep(uint8_t wake_pin = DEFAULT_WAKE_PIN) {
+  g_current_wake_pin = wake_pin;
+  pinMode(g_current_wake_pin, INPUT_PULLUP);
+  g_wakeup_flag = false;
+  g_gpio_wake = false;
+  g_sleep_alarm = -1;
+}
+
+// Enter sleep mode for specified duration (ms) with optional GPIO wake
+// Returns the wake reason: 'T' for timer, 'G' for GPIO, 'U' for unknown
+char enterSleep(uint32_t sleep_duration_ms, bool enable_gpio_wake = true) {
+  Serial.println("Entering RP2350 SLEEP state...");
+  Serial.print("Sleep duration: ");
+  Serial.print(sleep_duration_ms);
+  Serial.println("ms");
+  
+  if (enable_gpio_wake) {
+    Serial.print("GPIO wake enabled on pin ");
+    Serial.println(g_current_wake_pin);
+  }
   
   // Flush serial before sleep
   delay(100);
   
-  // Set up GPIO wake interrupt
+  // Reset flags
   g_wakeup_flag = false;
   g_gpio_wake = false;
-  pinMode(WAKE_PIN, INPUT_PULLUP);
-  attachInterrupt(digitalPinToInterrupt(WAKE_PIN), gpio_wake_isr, FALLING);
+  
+  // Set up GPIO wake interrupt if enabled
+  if (enable_gpio_wake) {
+    pinMode(g_current_wake_pin, INPUT_PULLUP);
+    attachInterrupt(digitalPinToInterrupt(g_current_wake_pin), gpio_wake_isr, FALLING);
+  }
   
   // Set up timer alarm to wake us
-  alarm_id_t alarm = add_alarm_in_ms(ms, wakeup_callback, nullptr, true);
+  g_sleep_alarm = add_alarm_in_ms(sleep_duration_ms, wakeup_callback, nullptr, true);
   
-  // CRITICAL: Don't modify SLEEP_EN registers at all initially
-  // Let's first test if WFI alone triggers SLEEP state without aggressive clock gating
-  // The RP2350 should automatically enter SLEEP when both cores are in WFI
-  // and will use existing WAKE_EN configuration
-  
-  Serial.println("Entering WFI loop (no clock gating)...");
+  Serial.println("Entering WFI loop...");
   delay(10);
   
   // Simple WFI loop - let RP2350 handle SLEEP state automatically
@@ -71,70 +86,119 @@ static void enterRP2350Sleep_ms(uint32_t ms) {
   }
   
   // Cleanup
-  detachInterrupt(digitalPinToInterrupt(WAKE_PIN));
+  if (enable_gpio_wake) {
+    detachInterrupt(digitalPinToInterrupt(g_current_wake_pin));
+  }
   
   // Cancel alarm if it hasn't fired yet
-  if (alarm >= 0) {
-    cancel_alarm(alarm);
+  if (g_sleep_alarm >= 0) {
+    cancel_alarm(g_sleep_alarm);
+    g_sleep_alarm = -1;
   }
   
-  // Serial should still work since we didn't gate clocks
+  // Small delay for stability
   delay(10);
   
+  // Determine and return wake reason
   if (g_gpio_wake) {
     Serial.println("Woke up from GPIO interrupt!");
+    return 'G';
   } else if (g_wakeup_flag) {
     Serial.println("Woke up from timer interrupt!");
+    return 'T';
   } else {
     Serial.println("Woke up from unknown source");
+    return 'U';
   }
 }
 
-static void enterTimedSleep_ms(uint32_t ms) {
-	Serial.println("Underclocking and preparing timed low-power wait...");
-
-	// Reduce system clock to lower power (e.g., 12 MHz). This is not dormant sleep
-	// but significantly reduces consumption and is compatible with Arduino core headers.
-	set_sys_clock_khz(12000, true);
-
-	delay(50); // allow Serial buffer to flush
-
-	// Reliable timed sleep in Arduino environment: block for ms while underclocked
-	// (This is not deepest sleep, but significantly reduces power and is stable.)
-	sleep_ms(ms);
-
-	// Resume here after wake
-	// Restore clocks to default ~125 MHz for normal operation
-	set_sys_clock_khz(125000, true);
-
-	// USB Serial might have dropped; reinit
-	Serial.begin(115200);
-	delay(10);
-	Serial.println("Woke up from timed sleep");
+// Wake up from sleep (can be called from external interrupt or other context)
+void wakeUp() {
+  g_wakeup_flag = true;
+  
+  // Cancel any active alarm
+  if (g_sleep_alarm >= 0) {
+    cancel_alarm(g_sleep_alarm);
+    g_sleep_alarm = -1;
+  }
+  
+  Serial.println("Manual wake-up triggered!");
 }
+
+// Check if the device is currently sleeping
+bool isSleeping() {
+  return (g_sleep_alarm >= 0);
+}
+
+// Get the current wake pin
+uint8_t getWakePin() {
+  return g_current_wake_pin;
+}
+
+// Set a new wake pin (will take effect on next sleep cycle)
+void setWakePin(uint8_t new_wake_pin) {
+  g_current_wake_pin = new_wake_pin;
+  pinMode(g_current_wake_pin, INPUT_PULLUP);
+}
+
+/*
+ * Usage Examples:
+ * 
+ * Basic usage:
+ *   initializeSleep();  // Use default wake pin (0)
+ *   char reason = enterSleep(5000);  // Sleep for 5 seconds with GPIO wake enabled
+ *   
+ * Custom wake pin:
+ *   initializeSleep(2);  // Use GPIO pin 2 for wake
+ *   char reason = enterSleep(10000, true);  // Sleep for 10s with GPIO wake
+ *   
+ * Timer-only sleep:
+ *   char reason = enterSleep(3000, false);  // Sleep for 3s, no GPIO wake
+ *   
+ * Manual wake from another function:
+ *   wakeUp();  // Force wake from any context
+ *   
+ * Check sleep status:
+ *   if (isSleeping()) {
+ *     Serial.println("Device is currently sleeping");
+ *   }
+ */
 
 void setup() {
 	pinMode(LED_BUILTIN, OUTPUT);
 	digitalWrite(LED_BUILTIN, LOW);
-	
-	// Initialize wake pin
-	pinMode(WAKE_PIN, INPUT_PULLUP);
 
 	Serial.begin(115200);
 	delay(2000); // give USB time to enumerate
-	Serial.println("Pico RP2350 SLEEP demo: 5s awake, 5s sleep (loop)");
+	Serial.println("Pico RP2350 SLEEP library demo");
 	Serial.println("Connect button between GPIO0 and GND for manual wake");
+	
+	// Initialize sleep functionality with default wake pin
+	initializeSleep(DEFAULT_WAKE_PIN);
 }
 
 void loop() {
   // Awake phase
   Serial.println("Awake: doing work for 5s...");
   digitalWrite(LED_BUILTIN, HIGH);
-  delay(ACTIVE_MS);
+  delay(DEFAULT_ACTIVE_MS);
 
-  // Sleep phase - use RP2350 SLEEP state
-  Serial.println("Entering RP2350 SLEEP state for 5s...");
+  // Sleep phase - use the new sleep function
   digitalWrite(LED_BUILTIN, LOW);
   delay(100); // small grace for Serial to flush
-  enterRP2350Sleep_ms(SLEEP_MS);
+  
+  char wake_reason = enterSleep(DEFAULT_SLEEP_MS, true);
+  
+  // You can now handle different wake reasons if needed
+  switch(wake_reason) {
+    case 'T':
+      Serial.println("Continuing after timer wake...");
+      break;
+    case 'G':
+      Serial.println("Continuing after GPIO wake...");
+      break;
+    default:
+      Serial.println("Continuing after unknown wake...");
+      break;
+  }
 }

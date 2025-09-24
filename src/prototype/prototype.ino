@@ -33,8 +33,6 @@ float readInternalTemperature() {
   return temperature;
 }
 
-// lastModeSwitch and debounce moved into State
-
 enum Modes {
   TEMP_HUM_MODE = 0,
   DAILY_FORECAST_MODE = 1,
@@ -54,9 +52,9 @@ struct State {
   forecast::HourlyForecast hourlyForecast;
 
   float temperature = 0.0, humidity = 0.0, dma_temp = 0.0;
-  // periodic send timing
-  unsigned long lastTempSend;
-  unsigned long tempSendInterval; // ms
+  // periodic refresh timing
+  unsigned long lastRefresh;
+  unsigned long tempRefreshInterval; // ms
 
   void selectNextDay() {
     selectedDay = (selectedDay + 1) % 5;
@@ -95,11 +93,11 @@ struct State {
   }
 
   void update() {
-    // Periodic temp/humidity send when in TEMP_HUM_MODE (runs regardless of button presses)
-    if (millis() - lastTempSend >= tempSendInterval) {
+    // Periodic temp/humidity refresh when in TEMP_HUM_MODE (regardless of button presses)
+    if (millis() - lastRefresh >= tempRefreshInterval) {
       temperature = readDHTTemperature();
       humidity = readDHTHumidity();
-      lastTempSend = millis();
+      lastRefresh = millis();
     // Additionally, if we are currently displaying temp/hum, update
       if (selectedMode == TEMP_HUM_MODE) lcd::displayTemperatureHumidity(temperature, humidity);
     }
@@ -183,8 +181,8 @@ struct State {
     s.selectedMode = 0;
     s.lastModeSwitch = 0;
     s.modeSwitchDebounce = 200;
-    s.lastTempSend = 0;
-    s.tempSendInterval = 20000; // 20 seconds
+    s.lastRefresh = 0;
+    s.tempRefreshInterval = 20000; // 20 seconds
     s.dailyForecast.update();
     s.hourlyForecast.update();
     s.temperature = readDHTTemperature();
@@ -194,8 +192,6 @@ struct State {
 };
 
 static State state;
-
-// update() moved into State as State::update()
 
 void setup() {
   Serial.begin(115200);

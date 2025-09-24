@@ -8,7 +8,6 @@
 #include "pico/stdlib.h"
 #include "hardware/adc.h"
 #include "secrets.h"
-#include "thermometer.h"
 #include "dht.h"
 #include "lcd.hpp"
 #include "forecast.hpp"
@@ -141,9 +140,9 @@ struct State {
           case TEMP_HUM_MODE: {
             temperature = readDHTTemperature();
             humidity = readDHTHumidity();
-            ThingSpeak.setField(1, temperature);
-            ThingSpeak.setField(2, humidity);
-            ThingSpeak.writeFields(channelID, apiKey);
+            // ThingSpeak.setField(1, temperature);
+            // ThingSpeak.setField(2, humidity);
+            // ThingSpeak.writeFields(channelID, apiKey);
           }
           case DAILY_FORECAST_MODE: {
             switch (button) {
@@ -193,7 +192,7 @@ struct State {
     s.lastModeSwitch = 0;
     s.modeSwitchDebounce = 200;
     s.lastTempSend = 0;
-    s.tempSendInterval = 20000; // 20 seconds
+    s.tempSendInterval = 40000; // 40 seconds
     s.dailyForecast.update();
     s.hourlyForecast.update();
     s.temperature = readDHTTemperature();
@@ -247,7 +246,7 @@ void loop() {
   
    if (minuteReady()) {
     processMinute();
+
     startMinuteCycle();   // continuous cycles
   }
-  __wfi();
 }

@@ -53,7 +53,7 @@ struct State {
   forecast::DailyForecast dailyForecast;
   forecast::HourlyForecast hourlyForecast;
 
-  float temperature = 0.0, humidity = 0.0;
+  float temperature = 0.0, humidity = 0.0, dma_temp = 0.0;
   // periodic send timing
   unsigned long lastTempSend;
   unsigned long tempSendInterval; // ms
@@ -97,11 +97,7 @@ struct State {
   void update() {
     // Periodic temp/humidity send when in TEMP_HUM_MODE (runs regardless of button presses)
     if (millis() - lastTempSend >= tempSendInterval) {
-      temperature = readDHTTemperature();
-      humidity = readDHTHumidity();
-      ThingSpeak.setField(1, temperature);
-      ThingSpeak.setField(2, humidity);
-      int result = ThingSpeak.writeFields(channelID, apiKey);
+      
       if (result == 200) blink_led();
       lastTempSend = millis();
 
@@ -245,7 +241,13 @@ void loop() {
   state.update();
   
    if (minuteReady()) {
-    processMinute();
+    dma_temp = processMinute();
+    temperature = readDHTTemperature();
+    humidity = readDHTHumidity();
+    ThingSpeak.setField(1, temperature);
+    ThingSpeak.setField(2, humidity);
+    ThingSpeak.setField(3, dma_temp);
+    int result = ThingSpeak.writeFields(channelID, apiKey);
 
     startMinuteCycle();   // continuous cycles
   }

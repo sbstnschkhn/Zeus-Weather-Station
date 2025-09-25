@@ -1,6 +1,7 @@
 #include "dma.h"
 #include <math.h>
 
+// Converts a 12-bit ADC reading to °C using a voltage divider.
 double rawToTempC(uint16_t raw12) {
   double v = raw12 * (V_SUPPLY / 4095.0);
   if (v <= 0.0 || v >= V_SUPPLY) return NAN;
@@ -9,6 +10,8 @@ double rawToTempC(uint16_t raw12) {
   return tempK - 273.15;
 }
 
+// Logs all samples, computes avg voltage and avg °C from valid readings; 
+// returns avg °C.
 float processMinute() {
   Serial.println("\nAll 100 samples:");
   uint32_t sumRaw = 0;

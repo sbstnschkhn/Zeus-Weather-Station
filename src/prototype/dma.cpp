@@ -1,3 +1,6 @@
+/*Samples ADC0 (GPIO26) in bursts via DMA into a ring buffer, using a repeating timer
+to schedule bursts and a DMA IRQ to mark completion.*/
+
 #include "dma.h"
 
 static repeating_timer_t sampleTimer;
@@ -14,7 +17,7 @@ static dma_channel_config dmaCfg;
 // Forward (internal)
 static void startBurst(uint8_t index);
 
-// DMA IRQ: burst finished
+// DMA IRQ handler: ends current burst, stops ADC, and flags minute completion on last burst.
 static void __isr dma_irq_handler() {
   dma_hw->ints0 = 1u << dmaChan;
   adc_run(false);
@@ -24,7 +27,7 @@ static void __isr dma_irq_handler() {
   }
 }
 
-// Timer callback every 6 s
+// Repeating timer callback: schedules the next DMA burst; stops when all bursts are launched.
 static bool timerCallback(repeating_timer_t *t) {
   if (s_minuteReady) return false;
   if (s_burstBusy) return true;
@@ -39,6 +42,7 @@ static bool timerCallback(repeating_timer_t *t) {
   return true;
 }
 
+// Initializes ADC, DMA channel/config, and IRQ; does not start sampling.
 void dmaSetup() {
   adc_init();
   adc_gpio_init(PIN_ADC0);
@@ -65,6 +69,7 @@ void dmaSetup() {
   irq_set_enabled(DMA_IRQ_0, true);
 }
 
+// Starts a DMA burst at index, capturing SAMPLES_PER_BURST ADC samples into allSamples.
 static void startBurst(uint8_t index) {
   if (s_burstBusy) return;
   if (index >= BURSTS_PER_MINUTE) return;
@@ -86,6 +91,7 @@ static void startBurst(uint8_t index) {
   adc_run(true); // rapid fill
 }
 
+// Resets state and starts the repeating timer to launch bursts for one minute cycle.
 void startMinuteCycle() {
   s_burstCount   = 0;
   s_burstBusy    = false;
@@ -93,14 +99,17 @@ void startMinuteCycle() {
   add_repeating_timer_ms(-BURST_INTERVAL_MS, timerCallback, nullptr, &sampleTimer);
 }
 
+// Returns true when all bursts of the current cycle have completed.
 bool minuteReady() {
   return s_minuteReady;
 }
 
+// Returns true while a DMA burst is in progress.
 bool burstActive() {
   return s_burstBusy;
 }
 
+// Stops the repeating timer and halts the ADC.
 void stopSampling() {
   cancel_repeating_timer(&sampleTimer);
   adc_run(false);

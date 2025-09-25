@@ -1,3 +1,7 @@
+/*
+ * IR.cpp — infrared receiver implementation 
+ */
+
 #include "IR.h"
 
 int logList[32];
@@ -7,12 +11,14 @@ int flagCode = 0;
 int irPin;
 bool irState = true;
 
+// Initialize the IR receiver: configure pin & attach ISR
 void IR_Init(int pin) {
   irPin = pin;
   pinMode(irPin, INPUT_PULLUP);
   attachInterrupt(digitalPinToInterrupt(irPin), IR_Read, CHANGE);
 }
 
+// ISR: Capture pulses and classify bits until a frame or repeat condition is detected.
 void IR_Read() {
   if (irState == true) {
     unsigned long lowTime = 0, highTime = 0, intervalTime = 0;
@@ -51,6 +57,8 @@ void IR_Read() {
   }
 }
 
+// Convert captured bits into a 32-bit value or repeat marker (0xFFFFFFFF).
+// Resets flagCode (passed by reference) and reclaims bit buffer.
 unsigned long IR_Decode(int &code) {
   unsigned long irData = 0;
   irState=false;
@@ -74,10 +82,12 @@ unsigned long IR_Decode(int &code) {
   return irData;
 }
 
+// Re-arm the decoder after processing a frame.
 void IR_Release(){
   irState=true;
 }
 
+// Human-readable button name for debugging / logging.
 const char* IR_GetButtonName(unsigned long code) {
   switch(code) {
     case BTN_POWER:   return "POWER";
@@ -105,6 +115,7 @@ const char* IR_GetButtonName(unsigned long code) {
   }
 }
 
+// Map raw IR code (or repeat marker) to the RemoteButton enum.
 RemoteButton IR_GetButton(unsigned long code) {
   switch(code) {
     case BTN_POWER:   return BTN_POWER;

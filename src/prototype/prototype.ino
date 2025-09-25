@@ -1,6 +1,4 @@
-// Sends data to tristan thingspeak page (https://thingspeak.mathworks.com/channels/3007157)
-// TODO: (Maybe) use MQTT protocol instead of http
-// Use readInternalTemperature, readThermometer or readDHTTemperature  
+// Sends data to thingspeak page (https://thingspeak.mathworks.com/channels/3007157)
 
 #include <functional>
 #include <WiFi.h>
@@ -234,7 +232,7 @@ void setup() {
   dmaSetup();
   startMinuteCycle();
 
-  initDHT();               // initialize DHT once
+  initDHT();               
   delay(1500);             // allow sensor to stabilize
 
   lcd::displayString("Connecting to\nWifi...");
@@ -281,6 +279,6 @@ void loop() {
       Serial.print(result);
       Serial.print(")");
     }
-    startMinuteCycle();   // continuous cycles
+    startMinuteCycle();   // continuous cycle for dma
   }
 }

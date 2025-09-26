@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = -DUNIT_TEST
 
-CXX_INCLUDES = -I/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/. -I/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks -I/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/fakes -I/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/../../.. -I/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/../../../src/prototype
+CXX_INCLUDES = -I/home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host -I/home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks -I/home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/fakes -I/home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/../../../src -I/home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/../../../src/prototype
 
 CXX_FLAGS = -std=gnu++17
 

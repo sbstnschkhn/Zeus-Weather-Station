@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host
+CMAKE_SOURCE_DIR = /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build
+CMAKE_BINARY_DIR = /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/forecast_tests.dir/depend.make
@@ -73,172 +73,172 @@ CMakeFiles/forecast_tests.dir/codegen:
 .PHONY : CMakeFiles/forecast_tests.dir/codegen
 
 CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.o: CMakeFiles/forecast_tests.dir/flags.make
-CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.o: /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_arduino.cpp
+CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.o: /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_arduino.cpp
 CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.o: CMakeFiles/forecast_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.o -MF CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.o.d -o CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.o -c /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_arduino.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.o -MF CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.o.d -o CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.o -c /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_arduino.cpp
 
 CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_arduino.cpp > CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_arduino.cpp > CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.i
 
 CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_arduino.cpp -o CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_arduino.cpp -o CMakeFiles/forecast_tests.dir/mocks/mock_arduino.cpp.s
 
 CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.o: CMakeFiles/forecast_tests.dir/flags.make
-CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.o: /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_wifi.cpp
+CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.o: /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_wifi.cpp
 CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.o: CMakeFiles/forecast_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.o -MF CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.o.d -o CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.o -c /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_wifi.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.o -MF CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.o.d -o CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.o -c /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_wifi.cpp
 
 CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_wifi.cpp > CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_wifi.cpp > CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.i
 
 CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_wifi.cpp -o CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_wifi.cpp -o CMakeFiles/forecast_tests.dir/mocks/mock_wifi.cpp.s
 
 CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.o: CMakeFiles/forecast_tests.dir/flags.make
-CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.o: /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_http.cpp
+CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.o: /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_http.cpp
 CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.o: CMakeFiles/forecast_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.o -MF CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.o.d -o CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.o -c /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_http.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.o -MF CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.o.d -o CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.o -c /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_http.cpp
 
 CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_http.cpp > CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_http.cpp > CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.i
 
 CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_http.cpp -o CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_http.cpp -o CMakeFiles/forecast_tests.dir/mocks/mock_http.cpp.s
 
 CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.o: CMakeFiles/forecast_tests.dir/flags.make
-CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.o: /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_json.cpp
+CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.o: /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_json.cpp
 CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.o: CMakeFiles/forecast_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.o -MF CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.o.d -o CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.o -c /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_json.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.o -MF CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.o.d -o CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.o -c /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_json.cpp
 
 CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_json.cpp > CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_json.cpp > CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.i
 
 CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_json.cpp -o CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_json.cpp -o CMakeFiles/forecast_tests.dir/mocks/mock_json.cpp.s
 
 CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.o: CMakeFiles/forecast_tests.dir/flags.make
-CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.o: /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_lcd.cpp
+CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.o: /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_lcd.cpp
 CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.o: CMakeFiles/forecast_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.o -MF CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.o.d -o CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.o -c /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_lcd.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.o -MF CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.o.d -o CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.o -c /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_lcd.cpp
 
 CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_lcd.cpp > CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_lcd.cpp > CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.i
 
 CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_lcd.cpp -o CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_lcd.cpp -o CMakeFiles/forecast_tests.dir/mocks/mock_lcd.cpp.s
 
 CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.o: CMakeFiles/forecast_tests.dir/flags.make
-CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.o: /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/fakes/fake_ntp.cpp
+CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.o: /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/fakes/fake_ntp.cpp
 CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.o: CMakeFiles/forecast_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.o -MF CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.o.d -o CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.o -c /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/fakes/fake_ntp.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.o -MF CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.o.d -o CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.o -c /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/fakes/fake_ntp.cpp
 
 CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/fakes/fake_ntp.cpp > CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/fakes/fake_ntp.cpp > CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.i
 
 CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/fakes/fake_ntp.cpp -o CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/fakes/fake_ntp.cpp -o CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.s
 
 CMakeFiles/forecast_tests.dir/forecast_impl.cpp.o: CMakeFiles/forecast_tests.dir/flags.make
-CMakeFiles/forecast_tests.dir/forecast_impl.cpp.o: /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/forecast_impl.cpp
+CMakeFiles/forecast_tests.dir/forecast_impl.cpp.o: /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/forecast_impl.cpp
 CMakeFiles/forecast_tests.dir/forecast_impl.cpp.o: CMakeFiles/forecast_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/forecast_tests.dir/forecast_impl.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/forecast_impl.cpp.o -MF CMakeFiles/forecast_tests.dir/forecast_impl.cpp.o.d -o CMakeFiles/forecast_tests.dir/forecast_impl.cpp.o -c /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/forecast_impl.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/forecast_tests.dir/forecast_impl.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/forecast_impl.cpp.o -MF CMakeFiles/forecast_tests.dir/forecast_impl.cpp.o.d -o CMakeFiles/forecast_tests.dir/forecast_impl.cpp.o -c /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/forecast_impl.cpp
 
 CMakeFiles/forecast_tests.dir/forecast_impl.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/forecast_tests.dir/forecast_impl.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/forecast_impl.cpp > CMakeFiles/forecast_tests.dir/forecast_impl.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/forecast_impl.cpp > CMakeFiles/forecast_tests.dir/forecast_impl.cpp.i
 
 CMakeFiles/forecast_tests.dir/forecast_impl.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/forecast_tests.dir/forecast_impl.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/forecast_impl.cpp -o CMakeFiles/forecast_tests.dir/forecast_impl.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/forecast_impl.cpp -o CMakeFiles/forecast_tests.dir/forecast_impl.cpp.s
 
 CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.o: CMakeFiles/forecast_tests.dir/flags.make
-CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.o: /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_forecast_structures.cpp
+CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.o: /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_forecast_structures.cpp
 CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.o: CMakeFiles/forecast_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.o -MF CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.o.d -o CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.o -c /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_forecast_structures.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.o -MF CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.o.d -o CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.o -c /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_forecast_structures.cpp
 
 CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_forecast_structures.cpp > CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_forecast_structures.cpp > CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.i
 
 CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_forecast_structures.cpp -o CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_forecast_structures.cpp -o CMakeFiles/forecast_tests.dir/tests/test_forecast_structures.cpp.s
 
 CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.o: CMakeFiles/forecast_tests.dir/flags.make
-CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.o: /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_weather_codes.cpp
+CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.o: /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_weather_codes.cpp
 CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.o: CMakeFiles/forecast_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.o -MF CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.o.d -o CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.o -c /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_weather_codes.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.o -MF CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.o.d -o CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.o -c /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_weather_codes.cpp
 
 CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_weather_codes.cpp > CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_weather_codes.cpp > CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.i
 
 CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_weather_codes.cpp -o CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_weather_codes.cpp -o CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.s
 
 CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.o: CMakeFiles/forecast_tests.dir/flags.make
-CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.o: /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_json_parsing.cpp
+CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.o: /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_json_parsing.cpp
 CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.o: CMakeFiles/forecast_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.o -MF CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.o.d -o CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.o -c /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_json_parsing.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.o -MF CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.o.d -o CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.o -c /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_json_parsing.cpp
 
 CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_json_parsing.cpp > CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_json_parsing.cpp > CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.i
 
 CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_json_parsing.cpp -o CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_json_parsing.cpp -o CMakeFiles/forecast_tests.dir/tests/test_json_parsing.cpp.s
 
 CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.o: CMakeFiles/forecast_tests.dir/flags.make
-CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.o: /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_lcd_display.cpp
+CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.o: /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_lcd_display.cpp
 CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.o: CMakeFiles/forecast_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.o -MF CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.o.d -o CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.o -c /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_lcd_display.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.o -MF CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.o.d -o CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.o -c /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_lcd_display.cpp
 
 CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_lcd_display.cpp > CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_lcd_display.cpp > CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.i
 
 CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_lcd_display.cpp -o CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_lcd_display.cpp -o CMakeFiles/forecast_tests.dir/tests/test_lcd_display.cpp.s
 
 CMakeFiles/forecast_tests.dir/main.cpp.o: CMakeFiles/forecast_tests.dir/flags.make
-CMakeFiles/forecast_tests.dir/main.cpp.o: /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/main.cpp
+CMakeFiles/forecast_tests.dir/main.cpp.o: /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/main.cpp
 CMakeFiles/forecast_tests.dir/main.cpp.o: CMakeFiles/forecast_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/forecast_tests.dir/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/main.cpp.o -MF CMakeFiles/forecast_tests.dir/main.cpp.o.d -o CMakeFiles/forecast_tests.dir/main.cpp.o -c /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/main.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/forecast_tests.dir/main.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/forecast_tests.dir/main.cpp.o -MF CMakeFiles/forecast_tests.dir/main.cpp.o.d -o CMakeFiles/forecast_tests.dir/main.cpp.o -c /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/main.cpp
 
 CMakeFiles/forecast_tests.dir/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/forecast_tests.dir/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/main.cpp > CMakeFiles/forecast_tests.dir/main.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/main.cpp > CMakeFiles/forecast_tests.dir/main.cpp.i
 
 CMakeFiles/forecast_tests.dir/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/forecast_tests.dir/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/main.cpp -o CMakeFiles/forecast_tests.dir/main.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/main.cpp -o CMakeFiles/forecast_tests.dir/main.cpp.s
 
 # Object files for target forecast_tests
 forecast_tests_OBJECTS = \
@@ -273,7 +273,7 @@ forecast_tests: CMakeFiles/forecast_tests.dir/main.cpp.o
 forecast_tests: CMakeFiles/forecast_tests.dir/build.make
 forecast_tests: CMakeFiles/forecast_tests.dir/compiler_depend.ts
 forecast_tests: CMakeFiles/forecast_tests.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Linking CXX executable forecast_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Linking CXX executable forecast_tests"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/forecast_tests.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -285,6 +285,6 @@ CMakeFiles/forecast_tests.dir/clean:
 .PHONY : CMakeFiles/forecast_tests.dir/clean
 
 CMakeFiles/forecast_tests.dir/depend:
-	cd /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles/forecast_tests.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/build /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/build /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/build/CMakeFiles/forecast_tests.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/forecast_tests.dir/depend
 

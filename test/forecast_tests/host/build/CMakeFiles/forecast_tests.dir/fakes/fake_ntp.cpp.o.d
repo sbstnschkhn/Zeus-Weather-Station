@@ -1,9 +1,9 @@
 CMakeFiles/forecast_tests.dir/fakes/fake_ntp.cpp.o: \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/fakes/fake_ntp.cpp \
+ /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/fakes/fake_ntp.cpp \
  /usr/include/stdc-predef.h \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/fakes/fake_ntp.h \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_wifi.h \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_arduino.h \
+ /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/fakes/fake_ntp.h \
+ /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_wifi.h \
+ /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_arduino.h \
  /usr/include/c++/15.2.1/string \
  /usr/include/c++/15.2.1/bits/requires_hosted.h \
  /usr/include/c++/15.2.1/x86_64-pc-linux-gnu/bits/c++config.h \

@@ -1,8 +1,8 @@
 CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.o: \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_weather_codes.cpp \
+ /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/tests/test_weather_codes.cpp \
  /usr/include/stdc-predef.h \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/./forecast_test.hpp \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_arduino.h \
+ /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/forecast_test.hpp \
+ /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_arduino.h \
  /usr/include/c++/15.2.1/string \
  /usr/include/c++/15.2.1/bits/requires_hosted.h \
  /usr/include/c++/15.2.1/x86_64-pc-linux-gnu/bits/c++config.h \
@@ -151,10 +151,10 @@ CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.o: \
  /usr/include/c++/15.2.1/bits/basic_ios.tcc \
  /usr/include/c++/15.2.1/bits/ostream.tcc /usr/include/c++/15.2.1/istream \
  /usr/include/c++/15.2.1/bits/istream.tcc \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_wifi.h \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_arduino.h \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_http.h \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_json.h \
+ /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_wifi.h \
+ /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_arduino.h \
+ /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_http.h \
+ /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_json.h \
  /usr/include/c++/15.2.1/unordered_map \
  /usr/include/c++/15.2.1/bits/unordered_map.h \
  /usr/include/c++/15.2.1/bits/hashtable.h \
@@ -169,8 +169,8 @@ CMakeFiles/forecast_tests.dir/tests/test_weather_codes.cpp.o: \
  /usr/include/c++/15.2.1/bits/vector.tcc /usr/include/c++/15.2.1/variant \
  /usr/include/c++/15.2.1/bits/monostate.h \
  /usr/include/c++/15.2.1/bits/parse_numbers.h \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_lcd.h \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/forecast_tests/host/fakes/fake_ntp.h \
+ /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/mocks/mock_lcd.h \
+ /home/tristan/git/Zeus-Weather-Station/test/forecast_tests/host/fakes/fake_ntp.h \
  /usr/include/c++/15.2.1/cassert /usr/include/assert.h \
  /usr/include/c++/15.2.1/cstring /usr/include/string.h \
  /usr/include/strings.h

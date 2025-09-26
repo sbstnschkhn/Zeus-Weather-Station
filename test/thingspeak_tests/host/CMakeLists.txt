@@ -9,13 +9,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # Add compile definition for unit tests
 add_compile_definitions(UNIT_TEST)
 
-# Include directories
-include_directories(.)
-include_directories(mocks)  # For mock_arduino.h
-include_directories(../../..)  # For src/ directory
-include_directories(../../../src)  # For prototype headers
-include_directories(../../../src/prototype)  # For direct prototype includes
-
 # Source files for mocks and fakes
 set(MOCK_SOURCES
     mocks/mock_arduino.cpp
@@ -40,6 +33,14 @@ add_executable(thingspeak_tests
     ${MOCK_SOURCES}
     ${SRC_SOURCES}
     ${TEST_SOURCES}
+)
+
+# Target-scoped, relative include directories
+target_include_directories(thingspeak_tests PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/mocks
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/prototype
 )
 
 # Link threading library for std::thread

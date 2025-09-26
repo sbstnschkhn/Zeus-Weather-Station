@@ -131,6 +131,7 @@ Testing LCD basic functions...
 
 ## 7. Fazit und Ausblick
 - alle angestrebten Funktionen umgesetzt
+- Unsere gesammelten Temperaturdaten sind einsehbar auf unserer [Thingspeak Seite](https://thingspeak.mathworks.com/channels/3007157)
 - Neuheit des Pico 2W's führte zu kleineren Problemen, da z.B. Sleepmodus noch nicht per Funkionsaufruf ansteuerbar
 - einfache Erweiterbarkeit, da viele Buttons noch ungenutzt
 - weitere Sensoren in Zukunft einfach anschließbar

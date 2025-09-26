@@ -1,5 +1,3 @@
-// Sends data to thingspeak page (https://thingspeak.mathworks.com/channels/3007157)
-
 #include <functional>
 #include <WiFi.h>
 #include "ThingSpeak.h"
@@ -233,7 +231,7 @@ void setup() {
   startMinuteCycle();
 
   initDHT();               
-  delay(1500);             // allow sensor to stabilize
+  delay(1500); // allow sensor to stabilize
 
   lcd::displayString("Connecting to\nWifi...");
   while (WiFi.status() != WL_CONNECTED) {
@@ -263,6 +261,7 @@ void loop() {
   delay(100);
   state.update();
   
+   // send bundled data to ThingSpeak every minute
    if (minuteReady()) {
     state.dma_temp = processMinute();
     state.temperature = readDHTTemperature();

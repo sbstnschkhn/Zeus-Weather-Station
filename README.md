@@ -30,7 +30,7 @@ cd Zeus-Weather-Station
 ![Diagramm](assets/zeus-weather-station-schematic-design.png)
 
 ## Run
-1. Connect Raspberry Pi Pico 2W via USB cable
+1. Build the Connect Raspberry Pi Pico 2W via USB cable
 
 2. Open the sketch:
 - Arduino IDE: File → Open → Zeus-Weather-Station/src/prototype/prototype.ino

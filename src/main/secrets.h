@@ -1,9 +1,9 @@
 // File including all private credentials and connection data
 
 // WiFi-Zugangsdaten
-const char* ssid = "Pixel_9151";
-const char* password = "nice1000";
+const char* ssid = "YourWifiSSID";
+const char* password = "YourWifiPassword";
 
 // ThingSpeak-Zugang
-const char* apiKey = "2OBA5P8QXAPHUOOP"; // Write key
-const int channelID = 3007157;
+const char* apiKey = "Your_THINGSPEAK_Write_Key"; // Write key
+const int channelID = 1234567; // YourChannelID

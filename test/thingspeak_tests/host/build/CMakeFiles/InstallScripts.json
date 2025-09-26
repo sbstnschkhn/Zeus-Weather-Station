@@ -1,7 +1,7 @@
 {
 	"InstallScripts" : 
 	[
-		"/home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/cmake_install.cmake"
+		"/home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

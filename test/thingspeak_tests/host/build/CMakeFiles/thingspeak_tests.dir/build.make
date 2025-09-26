@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host
+CMAKE_SOURCE_DIR = /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build
+CMAKE_BINARY_DIR = /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/thingspeak_tests.dir/depend.make
@@ -73,74 +73,74 @@ CMakeFiles/thingspeak_tests.dir/codegen:
 .PHONY : CMakeFiles/thingspeak_tests.dir/codegen
 
 CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.o: CMakeFiles/thingspeak_tests.dir/flags.make
-CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.o: /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/mocks/mock_arduino.cpp
+CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.o: /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/mocks/mock_arduino.cpp
 CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.o: CMakeFiles/thingspeak_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.o -MF CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.o.d -o CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.o -c /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/mocks/mock_arduino.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.o -MF CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.o.d -o CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.o -c /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/mocks/mock_arduino.cpp
 
 CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/mocks/mock_arduino.cpp > CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/mocks/mock_arduino.cpp > CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.i
 
 CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/mocks/mock_arduino.cpp -o CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/mocks/mock_arduino.cpp -o CMakeFiles/thingspeak_tests.dir/mocks/mock_arduino.cpp.s
 
 CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.o: CMakeFiles/thingspeak_tests.dir/flags.make
-CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.o: /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/fakes/fake_dht.cpp
+CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.o: /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/fakes/fake_dht.cpp
 CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.o: CMakeFiles/thingspeak_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.o -MF CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.o.d -o CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.o -c /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/fakes/fake_dht.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.o -MF CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.o.d -o CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.o -c /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/fakes/fake_dht.cpp
 
 CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/fakes/fake_dht.cpp > CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/fakes/fake_dht.cpp > CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.i
 
 CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/fakes/fake_dht.cpp -o CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/fakes/fake_dht.cpp -o CMakeFiles/thingspeak_tests.dir/fakes/fake_dht.cpp.s
 
 CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.o: CMakeFiles/thingspeak_tests.dir/flags.make
-CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.o: /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/tests/test_time.cpp
+CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.o: /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/tests/test_time.cpp
 CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.o: CMakeFiles/thingspeak_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.o -MF CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.o.d -o CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.o -c /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/tests/test_time.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.o -MF CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.o.d -o CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.o -c /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/tests/test_time.cpp
 
 CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/tests/test_time.cpp > CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/tests/test_time.cpp > CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.i
 
 CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/tests/test_time.cpp -o CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/tests/test_time.cpp -o CMakeFiles/thingspeak_tests.dir/tests/test_time.cpp.s
 
 CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.o: CMakeFiles/thingspeak_tests.dir/flags.make
-CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.o: /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/tests/test_dht.cpp
+CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.o: /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/tests/test_dht.cpp
 CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.o: CMakeFiles/thingspeak_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.o -MF CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.o.d -o CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.o -c /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/tests/test_dht.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.o -MF CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.o.d -o CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.o -c /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/tests/test_dht.cpp
 
 CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/tests/test_dht.cpp > CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/tests/test_dht.cpp > CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.i
 
 CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/tests/test_dht.cpp -o CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/tests/test_dht.cpp -o CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.s
 
 CMakeFiles/thingspeak_tests.dir/main.cpp.o: CMakeFiles/thingspeak_tests.dir/flags.make
-CMakeFiles/thingspeak_tests.dir/main.cpp.o: /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/main.cpp
+CMakeFiles/thingspeak_tests.dir/main.cpp.o: /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/main.cpp
 CMakeFiles/thingspeak_tests.dir/main.cpp.o: CMakeFiles/thingspeak_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/thingspeak_tests.dir/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/thingspeak_tests.dir/main.cpp.o -MF CMakeFiles/thingspeak_tests.dir/main.cpp.o.d -o CMakeFiles/thingspeak_tests.dir/main.cpp.o -c /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/main.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/thingspeak_tests.dir/main.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/thingspeak_tests.dir/main.cpp.o -MF CMakeFiles/thingspeak_tests.dir/main.cpp.o.d -o CMakeFiles/thingspeak_tests.dir/main.cpp.o -c /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/main.cpp
 
 CMakeFiles/thingspeak_tests.dir/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/thingspeak_tests.dir/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/main.cpp > CMakeFiles/thingspeak_tests.dir/main.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/main.cpp > CMakeFiles/thingspeak_tests.dir/main.cpp.i
 
 CMakeFiles/thingspeak_tests.dir/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/thingspeak_tests.dir/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/main.cpp -o CMakeFiles/thingspeak_tests.dir/main.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/main.cpp -o CMakeFiles/thingspeak_tests.dir/main.cpp.s
 
 # Object files for target thingspeak_tests
 thingspeak_tests_OBJECTS = \
@@ -161,7 +161,7 @@ thingspeak_tests: CMakeFiles/thingspeak_tests.dir/main.cpp.o
 thingspeak_tests: CMakeFiles/thingspeak_tests.dir/build.make
 thingspeak_tests: CMakeFiles/thingspeak_tests.dir/compiler_depend.ts
 thingspeak_tests: CMakeFiles/thingspeak_tests.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable thingspeak_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable thingspeak_tests"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/thingspeak_tests.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -173,6 +173,6 @@ CMakeFiles/thingspeak_tests.dir/clean:
 .PHONY : CMakeFiles/thingspeak_tests.dir/clean
 
 CMakeFiles/thingspeak_tests.dir/depend:
-	cd /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles/thingspeak_tests.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/build /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/build /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles/thingspeak_tests.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/thingspeak_tests.dir/depend
 

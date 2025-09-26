@@ -1,5 +1,5 @@
 #include "fake_dht.h"
-#include "prototype/dht.h"
+#include "main/dht.h"
 
 static float g_temp = 25.0f;
 static float g_hum = 50.0f;

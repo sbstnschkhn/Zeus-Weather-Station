@@ -1,7 +1,7 @@
 CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.o: \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/tests/test_dht.cpp \
+ /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/tests/test_dht.cpp \
  /usr/include/stdc-predef.h \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/mocks/mock_arduino.h \
+ /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/mocks/mock_arduino.h \
  /usr/include/c++/15.2.1/cstdint \
  /usr/include/c++/15.2.1/x86_64-pc-linux-gnu/bits/c++config.h \
  /usr/include/c++/15.2.1/x86_64-pc-linux-gnu/bits/os_defines.h \
@@ -155,5 +155,5 @@ CMakeFiles/thingspeak_tests.dir/tests/test_dht.cpp.o: \
  /usr/include/c++/15.2.1/bits/chrono.h /usr/include/c++/15.2.1/ratio \
  /usr/include/c++/15.2.1/limits /usr/include/c++/15.2.1/ctime \
  /usr/include/c++/15.2.1/bits/parse_numbers.h \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/../../../src/prototype/dht.h \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/./fakes/fake_dht.h
+ /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/../../../src/main/dht.h \
+ /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/fakes/fake_dht.h

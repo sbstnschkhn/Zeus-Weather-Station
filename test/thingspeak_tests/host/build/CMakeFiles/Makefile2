@@ -54,10 +54,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host
+CMAKE_SOURCE_DIR = /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build
+CMAKE_BINARY_DIR = /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/build
 
 #=============================================================================
 # Directory level rules for the build root directory
@@ -85,14 +85,14 @@ clean: CMakeFiles/thingspeak_tests.dir/clean
 CMakeFiles/thingspeak_tests.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/thingspeak_tests.dir/build.make CMakeFiles/thingspeak_tests.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/thingspeak_tests.dir/build.make CMakeFiles/thingspeak_tests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles --progress-num=1,2,3,4,5,6 "Built target thingspeak_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles --progress-num=1,2,3,4,5,6 "Built target thingspeak_tests"
 .PHONY : CMakeFiles/thingspeak_tests.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/thingspeak_tests.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles 6
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles 6
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/thingspeak_tests.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles 0
 .PHONY : CMakeFiles/thingspeak_tests.dir/rule
 
 # Convenience name for target.
@@ -102,7 +102,7 @@ thingspeak_tests: CMakeFiles/thingspeak_tests.dir/rule
 # codegen rule for target.
 CMakeFiles/thingspeak_tests.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/thingspeak_tests.dir/build.make CMakeFiles/thingspeak_tests.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles --progress-num=1,2,3,4,5,6 "Finished codegen for target thingspeak_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/build/CMakeFiles --progress-num=1,2,3,4,5,6 "Finished codegen for target thingspeak_tests"
 .PHONY : CMakeFiles/thingspeak_tests.dir/codegen
 
 # clean rule for target.

@@ -1,5 +1,5 @@
 #include "mock_arduino.h"
-#include "prototype/dht.h"
+#include "main/dht.h"
 #include "fakes/fake_dht.h"
 #include <iostream>
 

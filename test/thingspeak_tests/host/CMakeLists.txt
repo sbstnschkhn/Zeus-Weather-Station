@@ -40,7 +40,7 @@ target_include_directories(thingspeak_tests PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${CMAKE_CURRENT_SOURCE_DIR}/mocks
     ${CMAKE_CURRENT_SOURCE_DIR}/../../../src
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/prototype
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../../src/main
 )
 
 # Link threading library for std::thread

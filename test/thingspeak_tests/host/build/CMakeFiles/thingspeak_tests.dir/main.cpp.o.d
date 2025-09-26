@@ -1,7 +1,7 @@
 CMakeFiles/thingspeak_tests.dir/main.cpp.o: \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/main.cpp \
+ /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/main.cpp \
  /usr/include/stdc-predef.h \
- /home/tristan/Documents/git/Zeus-Weather-Station/test/thingspeak_tests/host/mocks/mock_arduino.h \
+ /home/tristan/git/Zeus-Weather-Station/test/thingspeak_tests/host/mocks/mock_arduino.h \
  /usr/include/c++/15.2.1/cstdint \
  /usr/include/c++/15.2.1/x86_64-pc-linux-gnu/bits/c++config.h \
  /usr/include/c++/15.2.1/x86_64-pc-linux-gnu/bits/os_defines.h \
